@@ -3,2385 +3,2231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duluth Incline Railway — 1905 Dispatch &amp; Funicular Ledger</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <title>Duluth Incline Railway — 1905 Dispatch Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       DULUTH INCLINE RAILWAY (EST. 1891 • 1905 EDITION)
-       Victorian Gilded-Age Brass & Parchment Dispatch Ledger
-       ========================================================================== */
     :root {
-      --parchment: #f5eedc;
-      --parchment-dark: #ebe0c7;
-      --parchment-deep: #dfd0b0;
-      --ink: #1e1915;
-      --ink-muted: #574b3f;
-      --brass: #b08d44;
-      --brass-bright: #d4af61;
-      --brass-dark: #7a5e24;
-      --burgundy: #7a2323;
-      --burgundy-light: #992e2e;
-      --pine: #234433;
-      --pine-light: #2f5c45;
-      --amber: #a85d19;
-      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-body: "Lora", Georgia, "Times New Roman", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --mahogany-dark: #1d110a;
+      --mahogany: #2e1b10;
+      --mahogany-light: #472b1b;
+      --brass-bright: #e6c27a;
+      --brass-mid: #b88a3e;
+      --brass-dark: #7a551c;
+      --parchment: #f4ebd8;
+      --parchment-dark: #e2d2b5;
+      --ink: #231912;
+      --crimson: #8f241e;
+      --forest: #244732;
     }
 
     body {
-      background-color: #26201a;
-      background-image: radial-gradient(circle at 50% 0%, #3a3026 0%, #1c1713 100%);
+      font-family: 'Crimson Pro', Georgia, serif;
+      background-color: var(--mahogany-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(184, 138, 62, 0.14), transparent 65%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 14px);
       color: var(--ink);
-      font-family: var(--font-body);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       overflow-x: hidden;
-      line-height: 1.45;
     }
 
-    /* ORNATE VICTORIAN NEWSPAPER MASTHEAD */
-    header {
-      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
-      border-bottom: 4px double var(--brass-dark);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-      padding: 10px 16px;
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
     }
 
-    .masthead-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .font-typewriter {
+      font-family: 'Special Elite', monospace;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    /* Victorian Brass & Parchment Panels */
+    .brass-frame {
+      background: linear-gradient(145deg, var(--mahogany), var(--mahogany-dark));
+      border: 3px solid var(--brass-mid);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(230, 194, 122, 0.35);
+      border-radius: 0.75rem;
     }
 
-    .crest-seal {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--burgundy);
-      border: 2px solid var(--brass-bright);
-      box-shadow: inset 0 0 0 2px var(--burgundy), 0 2px 6px rgba(0,0,0,0.3);
+    .parchment-card {
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(rgba(139, 108, 66, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(226,210,181,0.45) 100%);
+      background-size: 18px 18px, 100% 100%;
+      border: 2px solid var(--brass-dark);
+      box-shadow:
+        inset 0 0 24px rgba(138, 101, 52, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+      border-radius: 0.6rem;
+    }
+
+    .brass-plaque {
+      background: linear-gradient(180deg, #3c2618 0%, #24150c 100%);
+      border: 2px solid var(--brass-mid);
+      box-shadow: inset 0 1px 0 rgba(230, 194, 122, 0.4), 0 3px 8px rgba(0,0,0,0.5);
+      border-radius: 0.5rem;
       color: var(--parchment);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.72rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.05;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .brand-titles h1 {
-      font-family: var(--font-display);
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      font-style: italic;
-      color: var(--ink-muted);
-    }
-
-    .masthead-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .shift-badge {
-      background: var(--parchment-deep);
-      border: 1px solid var(--brass);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* BUTTONS — BRASS, BURGUNDY & PARCHMENT */
-    button {
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.84rem;
-      border-radius: 6px;
-      border: 1.5px solid var(--brass-dark);
-      background: linear-gradient(180deg, #faf5e8 0%, #e5d6b5 100%);
-      color: var(--ink);
-      padding: 7px 12px;
-      cursor: pointer;
-      box-shadow: 0 2px 4px rgba(30, 25, 21, 0.16);
-      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    button:hover:not(:disabled) {
-      background: linear-gradient(180deg, #ffffff 0%, #eddcb8 100%);
-      border-color: var(--burgundy);
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
     }
 
     .btn-brass {
-      background: linear-gradient(180deg, #dcb96b 0%, #b08d44 100%);
-      border-color: #694e1b;
-      color: #1a140e;
+      background: linear-gradient(180deg, #d8b163 0%, #a97b32 100%);
+      color: #1c1008;
+      border: 1px solid #f2d79b;
+      box-shadow: 0 3px 0 #5e4012, 0 5px 12px rgba(0,0,0,0.4);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.14s ease;
     }
 
     .btn-brass:hover:not(:disabled) {
-      background: linear-gradient(180deg, #e7c77c 0%, #be994d 100%);
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
-    .btn-burgundy {
-      background: linear-gradient(180deg, #912b2b 0%, #6b1d1d 100%);
-      border-color: #421010;
-      color: var(--parchment);
+    .btn-brass:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #5e4012;
     }
 
-    .btn-burgundy:hover:not(:disabled) {
-      background: linear-gradient(180deg, #a63333 0%, #7a2323 100%);
+    .btn-brass:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
     }
 
-    .btn-pine {
-      background: linear-gradient(180deg, #2d5742 0%, #1e3b2c 100%);
-      border-color: #13261c;
-      color: var(--parchment);
-    }
-
-    .btn-pine:hover:not(:disabled) {
-      background: linear-gradient(180deg, #366950 0%, #234433 100%);
-    }
-
-    /* MAIN LEDGER WORKSPACE */
-    .ledger-sheet {
-      max-width: 1280px;
-      width: 100%;
-      margin: 14px auto 22px;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* 4 BRASS GAUGES BAR */
-    .gauges-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 820px) {
-      .gauges-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .brass-gauge {
-      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
-      border: 2px solid var(--brass);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      padding: 9px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .gauge-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .gauge-title {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
+    .btn-crimson {
+      background: linear-gradient(180deg, #b8372f 0%, #7d1d17 100%);
+      color: #fdf6e9;
+      border: 1px solid #e07b74;
+      box-shadow: 0 3px 0 #470e0a, 0 5px 12px rgba(0,0,0,0.45);
+      font-family: 'Cinzel', serif;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--ink-muted);
+      transition: all 0.14s ease;
     }
 
-    .gauge-val {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--ink);
+    .btn-crimson:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
     }
 
-    .gauge-meter {
-      height: 8px;
-      background: #cbb994;
-      border-radius: 4px;
-      border: 1px solid var(--brass-dark);
-      overflow: hidden;
+    .btn-crimson:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #470e0a;
     }
 
-    .gauge-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--pine);
-      transition: width 0.25s ease, background 0.25s ease;
+    .btn-slate {
+      background: linear-gradient(180deg, #4b3d33 0%, #2f251e 100%);
+      color: #f4ebd8;
+      border: 1px solid #8a7360;
+      box-shadow: 0 2px 0 #19130f;
+      transition: all 0.14s ease;
     }
 
-    .gauge-sub {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
+    .btn-slate:hover:not(:disabled) {
+      filter: brightness(1.12);
     }
 
-    .mini-service-btn {
-      padding: 2px 7px;
-      font-size: 0.7rem;
+    /* Manifest Slot Pills */
+    .manifest-item {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .manifest-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+
+    /* Shake animation for cable strain / catastrophe */
+    @keyframes rattle {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+      40% { transform: translate(3px, -2px) rotate(0.5deg); }
+      60% { transform: translate(-2px, -1px) rotate(-0.3deg); }
+      80% { transform: translate(2px, 1px) rotate(0.3deg); }
+    }
+
+    .animate-rattle {
+      animation: rattle 0.25s infinite;
+    }
+
+    /* Newspaper Tear Edge */
+    .newsprint {
+      background-color: #efe6d2;
+      background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 3px);
+      border: 1px solid #b5a486;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(35, 25, 18, 0.12);
       border-radius: 4px;
     }
-
-    /* GILDED PICTURE FRAME FOR SCENIC CANVAS */
-    .gilded-frame {
-      position: relative;
-      background: #1c1815;
-      border: 5px solid var(--brass);
-      box-shadow:
-        inset 0 0 0 2px var(--brass-dark),
-        0 0 0 2px var(--brass-dark),
-        0 8px 24px rgba(0, 0, 0, 0.55);
-      border-radius: 10px;
-      height: 295px;
-      overflow: hidden;
-    }
-
-    @media (min-width: 768px) {
-      .gilded-frame {
-        height: 345px;
-      }
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .weather-plaque {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: rgba(245, 238, 220, 0.93);
-      border: 1.5px solid var(--brass-dark);
-      border-radius: 6px;
-      padding: 4px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
-    }
-
-    .telegraph-ticker {
-      background: var(--parchment);
-      border: 1.5px solid var(--brass);
-      border-left: 6px solid var(--burgundy);
-      border-radius: 8px;
-      padding: 8px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .telegraph-ticker strong {
-      font-family: var(--font-display);
-      color: var(--burgundy);
-      text-transform: uppercase;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-    }
-
-    /* 3-COLUMN DISPATCH & LOADING DECK */
-    .dispatch-deck {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 920px) {
-      .dispatch-deck {
-        grid-template-columns: 1fr 1.28fr 1fr;
-      }
-    }
-
-    .ledger-card {
-      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
-      border: 2px solid var(--brass);
-      border-radius: 10px;
-      padding: 13px 14px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-header {
-      border-bottom: 1.5px solid var(--brass);
-      padding-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-header h2 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .depot-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--parchment-deep);
-      border: 1px solid var(--brass);
-      padding: 2px 7px;
+    ::-webkit-scrollbar-thumb {
+      background: var(--brass-dark);
       border-radius: 4px;
-      color: var(--ink-muted);
-    }
-
-    .manifest-summary {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      background: rgba(255, 255, 255, 0.45);
-      border: 1px dashed var(--brass);
-      border-radius: 6px;
-      padding: 6px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .slot-bar-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .slot-bar-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .slot-bar {
-      height: 11px;
-      background: #cbb994;
-      border-radius: 6px;
-      border: 1px solid var(--brass-dark);
-      overflow: hidden;
-    }
-
-    .slot-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--burgundy) 0%, #b53838 100%);
-      transition: width 0.2s ease;
-    }
-
-    .load-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .load-grid button {
-      padding: 8px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-      font-size: 0.82rem;
-    }
-
-    .load-grid button small {
-      font-size: 0.7rem;
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-
-    .btn-clear-car {
-      grid-column: span 2;
-      padding: 5px !important;
-      font-size: 0.75rem !important;
-      background: transparent;
-      border-style: dashed;
-      color: var(--ink-muted);
-    }
-
-    /* CENTER SCALE & THROTTLE */
-    .brass-scale-housing {
-      background: #231d18;
-      border: 2px solid var(--brass);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--parchment);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .scale-readout {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #d8c8a8;
-    }
-
-    .scale-beam {
-      position: relative;
-      height: 20px;
-      background: #14100d;
-      border: 1px solid var(--brass-dark);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .scale-sweet-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 34%;
-      width: 32%;
-      background: rgba(47, 92, 69, 0.45);
-      border-left: 1.5px dashed #76c893;
-      border-right: 1.5px dashed #76c893;
-    }
-
-    .scale-needle {
-      position: absolute;
-      top: 2px;
-      bottom: 2px;
-      width: 12px;
-      border-radius: 6px;
-      background: var(--brass-bright);
-      left: 50%;
-      transform: translateX(-50%);
-      box-shadow: 0 0 8px rgba(212, 175, 97, 0.9);
-      transition: left 0.25s ease, background 0.25s ease;
-    }
-
-    .scale-status {
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .throttle-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .throttle-btn {
-      padding: 7px 6px;
-      font-size: 0.78rem;
-      text-align: center;
-      line-height: 1.25;
-      background: var(--parchment-deep);
-      opacity: 0.78;
-    }
-
-    .throttle-btn.selected {
-      opacity: 1;
-      background: linear-gradient(180deg, #fffdf7 0%, #ead8b3 100%);
-      border: 2px solid var(--burgundy);
-      box-shadow: inset 0 0 0 1px var(--brass);
-    }
-
-    .btn-dispatch-main {
-      width: 100%;
-      padding: 13px 12px;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    /* MODALS — OREGON TRAIL DECISION CARDS & NEWSPAPER CLIPPINGS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 14, 11, 0.84);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .victorian-modal {
-      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
-      border: 4px double var(--brass-dark);
-      box-shadow: 0 0 0 3px var(--brass), 0 18px 45px rgba(0, 0, 0, 0.75);
-      border-radius: 10px;
-      max-width: 600px;
-      width: 100%;
-      padding: 22px 24px;
-      max-height: 92vh;
-      overflow-y: auto;
-      color: var(--ink);
-    }
-
-    .modal-kicker {
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--burgundy);
-      margin-bottom: 4px;
-    }
-
-    .victorian-modal h2 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 800;
-      text-align: center;
-      color: var(--ink);
-      border-bottom: 2px solid var(--brass);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-
-    .event-illustration {
-      background: #231d18;
-      border: 2px solid var(--brass);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 12px;
-      color: var(--parchment);
-    }
-
-    .event-emoji-art {
-      font-size: 2.4rem;
-      letter-spacing: 0.15em;
-      margin-bottom: 4px;
-    }
-
-    .event-caption {
-      font-size: 0.76rem;
-      font-style: italic;
-      color: #d8c8a8;
-    }
-
-    .event-narrative {
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-      color: var(--ink);
-    }
-
-    .choices-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .choice-card-btn {
-      text-align: left;
-      padding: 11px 13px;
-      background: #faf4e6;
-      border: 1.5px solid var(--brass-dark);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .choice-card-btn:hover:not(:disabled) {
-      background: #fffdf8;
-      border-color: var(--burgundy);
-      box-shadow: 0 3px 10px rgba(122, 35, 35, 0.2);
-    }
-
-    .choice-title {
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .choice-tradeoff {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--burgundy);
-    }
-
-    /* LEDGER & NEWSPAPER TABLES */
-    .ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 14px;
-      font-size: 0.88rem;
-    }
-
-    .ledger-table td {
-      padding: 6px 4px;
-      border-bottom: 1px dashed var(--brass);
-    }
-
-    .ledger-table td:last-child {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
-
-    .depot-shop-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .newspaper-clipping {
-      background: #f9f3e3;
-      border: 2px solid var(--ink);
-      padding: 14px;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      margin: 10px 0 14px;
-      user-select: all;
-      line-height: 1.45;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--pine);
-      border: 2px solid var(--brass-bright);
-      color: var(--parchment);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 200;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    .hidden {
-      display: none !important;
     }
   </style>
 </head>
-<body>
+<body class="p-2 sm:p-4 md:p-5 select-none">
 
-  <!-- 1905 NEWSPAPER & DISPATCH MASTHEAD -->
-  <header>
-    <div class="masthead-inner">
-      <div class="brand">
-        <div class="crest-seal">
-          <span>D.I.R.</span>
-          <span style="font-size: 0.58rem; color: #f3ca78;">1891</span>
+  <!-- MAIN CONTAINER -->
+  <div id="app-shell" class="max-w-7xl mx-auto space-y-3 sm:space-y-4">
+
+    <!-- TOP BRASS HEADER & 4 GAUGES -->
+    <header class="brass-frame p-3 sm:p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-amber-700/50">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-typewriter uppercase tracking-widest bg-amber-900/80 text-amber-200 border border-amber-500/50 rounded">
+              Seventh Ave. West Pavilion Line
+            </span>
+            <span id="header-date-badge" class="px-2 py-0.5 text-xs font-typewriter text-amber-300 bg-black/40 rounded border border-amber-700/40">
+              Day 1 of 7 • Oct 28, 1905
+            </span>
+            <span id="header-weather-badge" class="px-2 py-0.5 text-xs font-semibold text-sky-200 bg-sky-950/80 rounded border border-sky-600/40">
+              Crisp Lake Breeze
+            </span>
+          </div>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-black text-amber-200 tracking-wide mt-1 drop-shadow">
+            DULUTH INCLINE RAILWAY
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-100/80 italic">
+            “Hoisting Zenith City’s Finest & Heaviest Over Lake Superior Since 1891”
+          </p>
         </div>
-        <div class="brand-titles">
-          <h1>Duluth Incline Railway</h1>
-          <div class="brand-sub">7th Avenue West &amp; Highland Pavilion Line • Duluth, Minnesota</div>
+
+        <!-- Utility Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-mode-toggle" onclick="toggleGameMode()" class="btn-slate px-3 py-1.5 rounded text-xs font-typewriter cursor-pointer" title="Switch between 7-Day Dispatch Week and Endless Mode">
+            Mode: <span id="mode-label" class="text-amber-300 font-bold">7-Day Week</span>
+          </button>
+          <button id="btn-sound" onclick="toggleMute()" class="btn-slate px-3 py-1.5 rounded text-xs font-typewriter cursor-pointer">
+            🔊 Brass Bell: ON
+          </button>
+          <button onclick="openMemorialModal()" class="btn-slate px-3 py-1.5 rounded text-xs font-typewriter cursor-pointer">
+            🪦 Memorials (<span id="casualty-count-badge">0</span>)
+          </button>
+          <button onclick="confirmNewGame()" class="btn-slate px-3 py-1.5 rounded text-xs font-typewriter text-rose-200 hover:text-white cursor-pointer">
+            ↺ New Dispatch
+          </button>
         </div>
       </div>
 
-      <div class="masthead-controls">
-        <div class="shift-badge" id="hudShift">Day 1 • 08:00 AM</div>
-        <button id="btnMute" title="Toggle Brass Bell & Steam Audio">🔊 Bell &amp; Steam</button>
-        <button id="btnRules" title="Conductor's Rulebook">📖 Rulebook</button>
-        <button id="btnShare" class="btn-brass" title="Telegraph Dispatch Report">📰 Telegraph Dispatch (Share)</button>
+      <!-- FOUR BRASS GAUGES -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-3">
+        <!-- Gauge 1: Treasury -->
+        <div class="brass-plaque p-2.5 sm:p-3 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-typewriter uppercase tracking-wider text-amber-300/80">Company Treasury</div>
+            <div id="gauge-treasury" class="font-display text-xl sm:text-2xl font-bold text-emerald-300">$65.00</div>
+            <div id="gauge-treasury-sub" class="text-[11px] text-amber-100/70">Daily Wages: $14.00</div>
+          </div>
+          <div class="text-2xl sm:text-3xl opacity-85">💰</div>
+        </div>
+
+        <!-- Gauge 2: Coal Reserve -->
+        <div class="brass-plaque p-2.5 sm:p-3 flex items-center justify-between">
+          <div class="w-full pr-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-typewriter uppercase tracking-wider text-amber-300/80">Boiler Coal</span>
+              <span id="gauge-coal-text" class="font-display text-base sm:text-lg font-bold text-amber-200">12.0 Tons</span>
+            </div>
+            <div class="w-full bg-black/60 h-2.5 rounded-full mt-1.5 border border-amber-700/50 overflow-hidden">
+              <div id="gauge-coal-bar" class="bg-gradient-to-r from-orange-600 to-amber-400 h-full transition-all duration-300" style="width: 60%;"></div>
+            </div>
+            <div id="gauge-coal-sub" class="text-[11px] text-amber-100/70 mt-1">Heats cars & drives steam hoist</div>
+          </div>
+          <div class="text-2xl sm:text-3xl opacity-85">🪨</div>
+        </div>
+
+        <!-- Gauge 3: Cable & Brake Condition -->
+        <div id="cable-gauge-box" class="brass-plaque p-2.5 sm:p-3 flex items-center justify-between">
+          <div class="w-full pr-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-typewriter uppercase tracking-wider text-amber-300/80">Haulage Cable</span>
+              <span id="gauge-cable-text" class="font-display text-base sm:text-lg font-bold text-sky-300">92%</span>
+            </div>
+            <div class="w-full bg-black/60 h-2.5 rounded-full mt-1.5 border border-amber-700/50 overflow-hidden">
+              <div id="gauge-cable-bar" class="bg-gradient-to-r from-emerald-500 to-sky-400 h-full transition-all duration-300" style="width: 92%;"></div>
+            </div>
+            <div id="gauge-cable-sub" class="text-[11px] text-amber-100/70 mt-1">1.5" Roebling Steel Wire</div>
+          </div>
+          <div class="text-2xl sm:text-3xl opacity-85">⛓️</div>
+        </div>
+
+        <!-- Gauge 4: Civic Reputation -->
+        <div class="brass-plaque p-2.5 sm:p-3 flex items-center justify-between">
+          <div class="w-full pr-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-typewriter uppercase tracking-wider text-amber-300/80">Civic Standing</span>
+              <span id="gauge-rep-text" class="font-display text-base sm:text-lg font-bold text-amber-200">75%</span>
+            </div>
+            <div class="w-full bg-black/60 h-2.5 rounded-full mt-1.5 border border-amber-700/50 overflow-hidden">
+              <div id="gauge-rep-bar" class="bg-gradient-to-r from-amber-500 to-yellow-300 h-full transition-all duration-300" style="width: 75%;"></div>
+            </div>
+            <div id="gauge-rep-sub" class="text-[11px] text-amber-100/70 mt-1">Duluth City Council Trust</div>
+          </div>
+          <div class="text-2xl sm:text-3xl opacity-85">🏛️</div>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- MAIN LEDGER WORKSPACE -->
-  <main class="ledger-sheet">
+    <!-- INTERACTIVE CANVAS VIEWPORT: 1905 DULUTH HILLSIDE & HARBOR -->
+    <section class="brass-frame p-2.5 sm:p-3 relative overflow-hidden">
+      <div class="relative w-full h-56 sm:h-64 md:h-72 rounded-lg overflow-hidden border-2 border-amber-800/80 bg-slate-900">
+        <canvas id="incline-canvas" class="w-full h-full block"></canvas>
 
-    <!-- 4 BRASS GAUGES -->
-    <section class="gauges-grid" aria-label="Railway Gauges">
-      <div class="brass-gauge">
-        <div class="gauge-top">
-          <span class="gauge-title">💰 Treasury</span>
-          <span class="gauge-val" id="valCash">$120.00</span>
+        <!-- Top-left Live Dispatch Status Pill -->
+        <div class="absolute top-2.5 left-2.5 bg-stone-950/85 border border-amber-600/60 px-3 py-1.5 rounded-md text-xs text-amber-100 backdrop-blur-sm max-w-[85%]">
+          <span class="font-typewriter text-amber-400 uppercase mr-1.5">Run <span id="run-counter">1</span>/3:</span>
+          <span id="canvas-status-text">Awaiting Manifest & Throttle Orders at 7th Ave West Depot.</span>
         </div>
-        <div class="gauge-meter"><div class="gauge-fill" id="barCash" style="width: 60%; background: #234433;"></div></div>
-        <div class="gauge-sub">
-          <span>Daily Wages: $18.00</span>
-          <span id="valBest">Best: $120.00</span>
-        </div>
-      </div>
 
-      <div class="brass-gauge">
-        <div class="gauge-top">
-          <span class="gauge-title">🪨 Coal Reserve</span>
-          <span class="gauge-val" id="valCoal">100%</span>
+        <!-- Top-right Live Physics Readout -->
+        <div class="hidden sm:flex flex-col items-end gap-1 absolute top-2.5 right-2.5 bg-stone-950/85 border border-amber-600/60 px-3 py-1.5 rounded-md text-xs text-amber-100 backdrop-blur-sm">
+          <div>Counterbalance Delta: <span id="hud-balance" class="font-bold text-emerald-300">0 lbs</span></div>
+          <div>Predicted Cable Strain: <span id="hud-strain" class="font-bold text-sky-300">Low (4%)</span></div>
+          <div>Est. Coal Burn: <span id="hud-coal" class="font-bold text-amber-300">1.2 Tons</span></div>
         </div>
-        <div class="gauge-meter"><div class="gauge-fill" id="barCoal" style="width: 100%;"></div></div>
-        <div class="gauge-sub">
-          <span>Powerhouse Boiler</span>
-          <button class="mini-service-btn" id="btnQuickCoal">+25% Coal ($8)</button>
-        </div>
-      </div>
 
-      <div class="brass-gauge">
-        <div class="gauge-top">
-          <span class="gauge-title">⛓️ Cable &amp; Brakes</span>
-          <span class="gauge-val" id="valCable">100%</span>
-        </div>
-        <div class="gauge-meter"><div class="gauge-fill" id="barCable" style="width: 100%;"></div></div>
-        <div class="gauge-sub">
-          <span>1½" Steel Rope</span>
-          <button class="mini-service-btn" id="btnQuickRepair">+25% Service ($10)</button>
-        </div>
-      </div>
-
-      <div class="brass-gauge">
-        <div class="gauge-top">
-          <span class="gauge-title">🏛️ Civic Reputation</span>
-          <span class="gauge-val" id="valRep">70%</span>
-        </div>
-        <div class="gauge-meter"><div class="gauge-fill" id="barRep" style="width: 70%; background: #b08d44;"></div></div>
-        <div class="gauge-sub">
-          <span id="repRankLabel">Trusted Operator</span>
-          <span id="valTrips">Trips: 0</span>
+        <!-- Bottom-center Run Progress Bar (Visible during active run) -->
+        <div id="run-progress-overlay" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 w-11/12 sm:w-2/3 bg-stone-950/90 border border-amber-500/70 rounded-lg p-2.5 shadow-xl">
+          <div class="flex justify-between text-xs font-typewriter text-amber-200 mb-1">
+            <span id="run-progress-label">Climbing 7th Avenue Grade (18% Incline)...</span>
+            <span id="run-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-800 rounded-full overflow-hidden border border-amber-700/50">
+            <div id="run-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-100" style="width: 0%;"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- GILDED FRAMED SCENIC HILLSIDE CANVAS -->
-    <div class="gilded-frame" id="canvasFrame">
-      <canvas id="inclineCanvas"></canvas>
-      <div class="weather-plaque" id="weatherPlaque">☀️ Crisp Lake Superior Sun</div>
-    </div>
+    <!-- DISPATCH CONSOLE: LOADING DOCKS + THROTTLE & LOG -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
 
-    <!-- LIVE TELEGRAPH DISPATCH TICKER -->
-    <div class="telegraph-ticker">
-      <div><strong>Dispatch Log:</strong> <span id="tickerText">Load passengers and freight at both stations, balance the brass scale, and ring the dispatch bell.</span></div>
-      <span id="haulStats" style="font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap;">Hauled: 0 Pax • 0.0 Tons</span>
-    </div>
+      <!-- LEFT/CENTER: WAITING DOCKS & PAVILION CARS (8 Cols on LG) -->
+      <div class="lg:col-span-8 space-y-3 sm:space-y-4">
 
-    <!-- 3-COLUMN DISPATCH & LOADING DECK -->
-    <section class="dispatch-deck" aria-label="Station Loading and Dispatch Controls">
-
-      <!-- LEFT: HIGHLAND STATION (TOP) -->
-      <div class="ledger-card">
-        <div class="card-header">
-          <h2>▲ HIGHLAND STATION (Top)</h2>
-          <span class="depot-tag" id="topQueueTag">Waiting: 4 Pax, 2 Crates</span>
-        </div>
-
-        <div class="manifest-summary">
-          <div><strong>Platform Queue:</strong> <span id="topQueueDetail">4 Commuters • 2 Timber Crates ($11/ea)</span></div>
-          <div><strong>Aboard Top Car:</strong> <span id="topCarDetail">Empty (0 lbs)</span></div>
-        </div>
-
-        <div class="slot-bar-wrap">
-          <div class="slot-bar-labels">
-            <span>Pavilion Car Capacity</span>
-            <span id="topSlotLbl">0 / 12 Slots</span>
+        <!-- WAITING DEPOT QUEUE -->
+        <div class="parchment-card p-3 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-amber-900/25">
+            <div>
+              <h2 class="font-display text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+                <span>📋 Station Platform Manifests</span>
+                <span class="text-xs font-typewriter font-normal px-2 py-0.5 bg-amber-900/15 text-amber-950 rounded">Click to Board</span>
+              </h2>
+              <p class="text-xs text-stone-700">Balance heavy downhill freight (2,400 lbs) against uphill passengers (150 lbs) to save coal & spare the cable!</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btn-auto-balance" onclick="autoLoadSmart()" class="btn-slate px-2.5 py-1 rounded text-xs font-typewriter cursor-pointer">
+                ⚖️ Auto-Balance
+              </button>
+              <button id="btn-clear-cars" onclick="clearAllCars()" class="btn-slate px-2.5 py-1 rounded text-xs font-typewriter cursor-pointer">
+                ✕ Unload All
+              </button>
+            </div>
           </div>
-          <div class="slot-bar"><div class="slot-fill" id="topSlotFill"></div></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Downtown Depot Queue (Going Uphill) -->
+            <div class="bg-amber-950/5 border border-amber-900/20 rounded-lg p-2.5">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-display text-xs font-bold uppercase tracking-wider text-amber-950">⬇️ Downtown Depot (7th Ave W)</span>
+                <span class="text-[11px] font-typewriter text-stone-600">Boards Car 1 (Uphill)</span>
+              </div>
+              <div id="queue-downtown" class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Highland Station Queue (Going Downhill) -->
+            <div class="bg-amber-950/5 border border-amber-900/20 rounded-lg p-2.5">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-display text-xs font-bold uppercase tracking-wider text-amber-950">⬆️ Highland Station (Bluff Top)</span>
+                <span class="text-[11px] font-typewriter text-stone-600">Boards Car 2 (Downhill)</span>
+              </div>
+              <div id="queue-highland" class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="load-grid">
-          <button id="btnTopPax">
-            + Passenger ($1.50)
-            <small>1 Slot • 150 lbs</small>
-          </button>
-          <button id="btnTopCrate">
-            + Freight ($11.00)
-            <small>3 Slots • 2,400 lbs</small>
-          </button>
-          <button id="btnTopClear" class="btn-clear-car">Disembark / Unload Top Car</button>
+        <!-- THE TWO COUNTERBALANCED PAVILION CARS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+
+          <!-- CAR NO. 1: UPHILL -->
+          <div class="parchment-card p-3 sm:p-4 border-t-4 border-t-emerald-800">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="font-display text-sm sm:text-base font-bold text-stone-900">🚃 Pavilion Car No. 1 (Uphill)</h3>
+                <div class="text-xs text-stone-600">Downtown ➔ Highland Station</div>
+              </div>
+              <div class="text-right font-typewriter text-xs">
+                <div class="font-bold text-stone-900"><span id="car1-slots">0</span>/12 Slots</div>
+                <div class="text-emerald-800 font-bold"><span id="car1-weight">0</span> lbs</div>
+              </div>
+            </div>
+            <div id="car1-manifest" class="min-h-[110px] max-h-44 overflow-y-auto space-y-1.5 bg-stone-900/5 p-2 rounded border border-stone-400/40">
+              <div class="text-xs italic text-stone-500 text-center py-6">Car 1 is empty. Board passengers or freight from Downtown.</div>
+            </div>
+            <div class="mt-2 flex justify-between text-xs font-typewriter text-stone-700">
+              <span>Gross Fare: <strong id="car1-fare" class="text-emerald-800">$0.00</strong></span>
+              <span>Crew: <strong>Gripman Barney</strong></span>
+            </div>
+          </div>
+
+          <!-- CAR NO. 2: DOWNHILL -->
+          <div class="parchment-card p-3 sm:p-4 border-t-4 border-t-amber-700">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="font-display text-sm sm:text-base font-bold text-stone-900">🚃 Pavilion Car No. 2 (Downhill)</h3>
+                <div class="text-xs text-stone-600">Highland ➔ Downtown Depot</div>
+              </div>
+              <div class="text-right font-typewriter text-xs">
+                <div class="font-bold text-stone-900"><span id="car2-slots">0</span>/12 Slots</div>
+                <div class="text-amber-900 font-bold"><span id="car2-weight">0</span> lbs</div>
+              </div>
+            </div>
+            <div id="car2-manifest" class="min-h-[110px] max-h-44 overflow-y-auto space-y-1.5 bg-stone-900/5 p-2 rounded border border-stone-400/40">
+              <div class="text-xs italic text-stone-500 text-center py-6">Car 2 is empty. Load downhill counterweight from Highland!</div>
+            </div>
+            <div class="mt-2 flex justify-between text-xs font-typewriter text-stone-700">
+              <span>Gross Fare: <strong id="car2-fare" class="text-emerald-800">$0.00</strong></span>
+              <span>Crew: <strong>Conductor Gus</strong></span>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <!-- CENTER: COUNTERBALANCE SCALE, THROTTLE & DISPATCH BELL -->
-      <div class="ledger-card">
-        <div class="card-header">
-          <h2>⚖️ COUNTERBALANCE &amp; THROTTLE</h2>
-          <span class="depot-tag" id="estCostTag">Est. Coal: 6% • Wear: 3%</span>
-        </div>
+      <!-- RIGHT: THROTTLE LEVER, COUNTERBALANCE METER & TELEGRAPH LOG (4 Cols on LG) -->
+      <div class="lg:col-span-4 space-y-3 sm:space-y-4">
 
-        <div class="brass-scale-housing">
-          <div class="scale-readout">
-            <span id="topLbsLbl">Top Car: 0 lbs</span>
-            <span id="botLbsLbl">Bottom Car: 0 lbs</span>
-          </div>
-          <div class="scale-beam">
-            <div class="scale-sweet-zone"></div>
-            <div class="scale-needle" id="scaleNeedle"></div>
-          </div>
-          <div class="scale-status" id="scaleStatus" style="color: #8ce99a;">
-            BALANCED — Counterweight Assists Climb!
-          </div>
-        </div>
+        <!-- POWERHOUSE THROTTLE & LAUNCH -->
+        <div class="brass-frame p-3 sm:p-4 text-amber-100">
+          <h2 class="font-display text-base sm:text-lg font-bold text-amber-300 border-b border-amber-700/50 pb-2 mb-3">
+            ⚙️ Powerhouse Hoist Controls
+          </h2>
 
-        <!-- THROTTLE PACE CHOICE -->
-        <div class="throttle-selector" role="group" aria-label="Throttle Pace">
-          <button id="btnPaceSteady" class="throttle-btn selected">
-            🐢 <strong>Steady 6 mph</strong><br />
-            <span style="font-size: 0.7rem; color: var(--ink-muted);">Safe • Low Coal &amp; Wear</span>
+          <!-- Counterbalance Visual Indicator -->
+          <div class="bg-black/40 border border-amber-700/40 rounded-lg p-2.5 mb-3">
+            <div class="flex justify-between text-xs font-typewriter mb-1">
+              <span class="text-emerald-300">Uphill: <span id="meter-up-wt">0</span> lbs</span>
+              <span class="text-amber-300">Downhill: <span id="meter-dn-wt">0</span> lbs</span>
+            </div>
+            <div class="relative w-full h-3 bg-stone-800 rounded-full overflow-hidden border border-amber-600/40">
+              <div class="absolute inset-y-0 left-1/2 w-0.5 bg-white/70 z-10"></div>
+              <div id="balance-needle" class="h-full bg-emerald-400 transition-all duration-300" style="width: 50%;"></div>
+            </div>
+            <p id="balance-advice" class="text-[11px] text-amber-200/80 mt-1.5 italic">
+              Load heavy downhill freight to assist the uphill climb!
+            </p>
+          </div>
+
+          <!-- Throttle Speed Selector -->
+          <div class="space-y-2 mb-3">
+            <label class="block text-xs font-typewriter uppercase tracking-wider text-amber-300">Steam Engine Throttle:</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectThrottle('steady')" id="throttle-steady" class="throttle-btn p-2 rounded border text-left cursor-pointer transition-all bg-amber-900/70 border-amber-400 text-amber-100">
+                <div class="font-display text-xs font-bold">Steady</div>
+                <div class="text-[11px] text-amber-200/80">6 mph</div>
+                <div class="text-[10px] text-emerald-300 mt-0.5">Low Strain</div>
+              </button>
+              <button type="button" onclick="selectThrottle('brisk')" id="throttle-brisk" class="throttle-btn p-2 rounded border text-left cursor-pointer transition-all bg-stone-900/70 border-amber-800/50 text-stone-300">
+                <div class="font-display text-xs font-bold">Brisk</div>
+                <div class="text-[11px] text-amber-200/80">10 mph</div>
+                <div class="text-[10px] text-amber-300 mt-0.5">+20% Tips</div>
+              </button>
+              <button type="button" onclick="selectThrottle('reckless')" id="throttle-reckless" class="throttle-btn p-2 rounded border text-left cursor-pointer transition-all bg-stone-900/70 border-amber-800/50 text-stone-300">
+                <div class="font-display text-xs font-bold text-rose-300">Full Steam!</div>
+                <div class="text-[11px] text-rose-200/80">14 mph</div>
+                <div class="text-[10px] text-rose-400 mt-0.5">2.5x Strain!</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estimated Run Summary -->
+          <div class="bg-black/35 rounded p-2.5 text-xs space-y-1 mb-3 border border-amber-800/40 font-typewriter">
+            <div class="flex justify-between">
+              <span class="text-amber-200/75">Est. Ticket & Freight Revenue:</span>
+              <span id="est-revenue" class="text-emerald-300 font-bold">$0.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-amber-200/75">Est. Coal Consumption:</span>
+              <span id="est-coal" class="text-amber-300 font-bold">0.8 Tons</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-amber-200/75">Est. Cable Wear:</span>
+              <span id="est-wear" class="text-sky-300 font-bold">-3%</span>
+            </div>
+          </div>
+
+          <!-- LAUNCH BUTTON -->
+          <button id="btn-dispatch" onclick="startInclineRun()" class="btn-brass w-full py-3 px-4 rounded-lg text-sm sm:text-base uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2">
+            <span>🔔 Ring Bell & Dispatch Cars</span>
           </button>
-          <button id="btnPaceBrisk" class="throttle-btn">
-            ⚡ <strong>Brisk 10 mph</strong><br />
-            <span style="font-size: 0.7rem; color: var(--ink-muted);">Fast • +Rep, High Strain</span>
-          </button>
         </div>
 
-        <button id="btnDispatch" class="btn-pine btn-dispatch-main">🔔 Ring Dispatch Bell &amp; Depart</button>
+        <!-- DISPATCHER'S TELEGRAPH LOG -->
+        <div class="parchment-card p-3 sm:p-4">
+          <div class="flex justify-between items-center border-b border-amber-900/25 pb-1.5 mb-2">
+            <h3 class="font-display text-sm font-bold text-stone-900">📜 Powerhouse Dispatch Log</h3>
+            <span class="text-[11px] font-typewriter text-stone-500">1905 Telegraph</span>
+          </div>
+          <div id="dispatch-log" class="space-y-1.5 max-h-48 overflow-y-auto text-xs leading-relaxed pr-1">
+            <!-- Log entries -->
+          </div>
+        </div>
+
       </div>
+    </main>
 
-      <!-- RIGHT: 7TH AVE WEST DEPOT (BOTTOM) -->
-      <div class="ledger-card">
-        <div class="card-header">
-          <h2>▼ 7TH AVE DEPOT (Bottom)</h2>
-          <span class="depot-tag" id="botQueueTag">Waiting: 5 Pax, 1 Crate</span>
-        </div>
+  </div>
 
-        <div class="manifest-summary">
-          <div><strong>Platform Queue:</strong> <span id="botQueueDetail">5 Commuters • 1 Harbor Crate ($12/ea)</span></div>
-          <div><strong>Aboard Bottom Car:</strong> <span id="botCarDetail">Empty (0 lbs)</span></div>
-        </div>
-
-        <div class="slot-bar-wrap">
-          <div class="slot-bar-labels">
-            <span>Pavilion Car Capacity</span>
-            <span id="botSlotLbl">0 / 12 Slots</span>
-          </div>
-          <div class="slot-bar"><div class="slot-fill" id="botSlotFill"></div></div>
-        </div>
-
-        <div class="load-grid">
-          <button id="btnBotPax">
-            + Passenger ($1.50)
-            <small>1 Slot • 150 lbs</small>
-          </button>
-          <button id="btnBotCrate">
-            + Freight ($12.00)
-            <small>3 Slots • 2,400 lbs</small>
-          </button>
-          <button id="btnBotClear" class="btn-clear-car">Disembark / Unload Bottom Car</button>
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: OREGON TRAIL-STYLE MID-SLOPE EVENT DECISION CARD             -->
+  <!-- ===================================================================== -->
+  <div id="modal-event" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="parchment-card max-w-xl w-full p-5 sm:p-6 border-4 border-amber-800 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b-2 border-amber-900/30 pb-2 mb-3">
+        <span class="font-typewriter text-xs uppercase tracking-widest px-2 py-0.5 bg-amber-900 text-amber-100 rounded">
+          ⚠️ Mid-Slope Incident • 900 Ft Elevation
+        </span>
+        <span id="event-weather-tag" class="text-xs font-typewriter text-stone-600">7th Ave Grade</span>
+      </div>
+      <div class="flex items-start gap-3 mb-3">
+        <div id="event-icon" class="text-4xl sm:text-5xl bg-amber-950/10 p-2.5 rounded-lg border border-amber-900/20">🐻</div>
+        <div>
+          <h3 id="event-title" class="font-display text-lg sm:text-xl font-black text-stone-900">Black Bear on the Trestle!</h3>
+          <p id="event-desc" class="text-sm sm:text-base text-stone-800 mt-1 leading-snug">
+            A massive black bear wandered down from Chester Park and is licking axle grease off the center frog!
+          </p>
         </div>
       </div>
-
-    </section>
-  </main>
-
-  <!-- MODAL 1: OREGON TRAIL-STYLE NARRATIVE DECISION EVENT -->
-  <div class="modal-backdrop hidden" id="eventModal">
-    <div class="victorian-modal">
-      <div class="modal-kicker" id="eventKicker">DULUTH INCLINE DISPATCH BULLETIN</div>
-      <h2 id="eventTitle">Black Bear on the Trestle</h2>
-      <div class="event-illustration">
-        <div class="event-emoji-art" id="eventArt">🐻🌲🛤️</div>
-        <div class="event-caption" id="eventCaption">4th Street Cedar Trestle • Grade 18%</div>
+      <div id="event-choices" class="space-y-2 mt-4">
+        <!-- Buttons injected dynamically -->
       </div>
-      <p class="event-narrative" id="eventNarrative"></p>
-      <div class="choices-list" id="eventChoices"></div>
     </div>
   </div>
 
-  <!-- MODAL 2: OUTCOME RESOLUTION CARD -->
-  <div class="modal-backdrop hidden" id="outcomeModal">
-    <div class="victorian-modal">
-      <div class="modal-kicker">TELEGRAPH REPORT</div>
-      <h2 id="outcomeTitle">Dispatch Outcome</h2>
-      <p class="event-narrative" id="outcomeText" style="text-align: center;"></p>
-      <div class="event-illustration" style="padding: 9px;">
-        <div id="outcomeDelta" style="font-family: var(--font-mono); font-size: 0.88rem; color: #f3ca78;"></div>
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EVENING LEDGER & DULUTH NEWS TRIBUNE                         -->
+  <!-- ===================================================================== -->
+  <div id="modal-evening" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="brass-frame max-w-4xl w-full p-4 sm:p-6 my-auto max-h-[94vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-700/50 pb-3 mb-4">
+        <div>
+          <span class="text-xs font-typewriter uppercase tracking-widest text-amber-300">End of Shift Accounting</span>
+          <h2 id="evening-title" class="font-display text-xl sm:text-2xl font-black text-amber-100">
+            Evening Dispatch Ledger — Day 1
+          </h2>
+        </div>
+        <div class="text-right font-typewriter text-xs text-amber-200">
+          <div>Treasury: <strong id="evening-treasury" class="text-emerald-300 text-base">$0.00</strong></div>
+          <div>Mandatory Crew Wages: <strong id="evening-wages" class="text-rose-300">-$14.00</strong></div>
+        </div>
       </div>
-      <div class="modal-actions">
-        <button id="btnContinueRun" class="btn-brass" style="padding: 10px 24px; font-size: 0.96rem;">Continue Operations</button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Duluth News Tribune Front Page Clipping -->
+        <div class="lg:col-span-7 newsprint p-4 rounded text-stone-900">
+          <div class="text-center border-b-2 border-stone-900 pb-1.5 mb-2">
+            <div class="text-[10px] font-typewriter uppercase tracking-widest">Zenith City's Morning & Evening Chronicle • Price Two Cents</div>
+            <div class="font-display text-xl sm:text-2xl font-black tracking-tight">THE DULUTH NEWS TRIBUNE</div>
+            <div id="newspaper-date" class="text-[11px] font-typewriter border-t border-stone-400 pt-0.5 mt-0.5">DULUTH, MINN., OCTOBER 28, 1905</div>
+          </div>
+          <h3 id="newspaper-headline" class="font-display text-base sm:text-lg font-bold uppercase leading-tight mb-2 text-stone-950">
+            INCLINE RAILWAY COMPLETES STEADY DAY ABOVE HARBOR
+          </h3>
+          <p id="newspaper-body" class="text-xs sm:text-sm leading-relaxed text-stone-800 mb-3">
+            The Seventh Avenue West Pavilion cars rattled smoothly up the bluff today while crowds gathered downtown to marvel at the newly opened Aerial Transfer Bridge spanning the ship canal.
+          </p>
+          <div id="newspaper-casualty-box" class="hidden bg-stone-900/10 border-l-4 border-stone-800 p-2.5 text-xs font-typewriter mb-2">
+            <!-- Casualty notice if someone died today -->
+          </div>
+          <div class="text-[11px] font-typewriter text-stone-600 border-t border-stone-400 pt-1.5 flex justify-between">
+            <span>Tomorrow's Forecast: <strong id="newspaper-forecast" class="text-stone-900">Brisk North Wind</strong></span>
+            <span>Harbor Coal: <strong id="newspaper-coal-price" class="text-stone-900">$3.50/ton</strong></span>
+          </div>
+        </div>
+
+        <!-- Right: Maintenance & Supply Purchases -->
+        <div class="lg:col-span-5 parchment-card p-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <h3 class="font-display text-base font-bold text-stone-900 border-b border-amber-900/25 pb-1">
+              🛠️ Powerhouse Supply & Maintenance
+            </h3>
+
+            <!-- Buy Coal -->
+            <div class="bg-amber-950/5 p-2.5 rounded border border-amber-900/20">
+              <div class="flex justify-between text-xs font-bold text-stone-900 mb-1">
+                <span>🪨 Pittsburgh Steam Coal (<span id="shop-coal-qty">12.0</span>t)</span>
+                <span class="font-typewriter text-amber-900">$<span id="shop-coal-price">3.50</span> / ton</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mb-2">Used for steam hoist & passenger cabin heaters. Freezing passengers without coal risk hypothermia!</p>
+              <div class="flex gap-2">
+                <button onclick="buyCoal(2)" class="btn-brass flex-1 py-1.5 px-2 rounded text-xs cursor-pointer">+2 Tons ($<span id="btn-coal2-cost">7.00</span>)</button>
+                <button onclick="buyCoal(5)" class="btn-brass flex-1 py-1.5 px-2 rounded text-xs cursor-pointer">+5 Tons ($<span id="btn-coal5-cost">17.50</span>)</button>
+              </div>
+            </div>
+
+            <!-- Grease & Splice Cable -->
+            <div class="bg-amber-950/5 p-2.5 rounded border border-amber-900/20">
+              <div class="flex justify-between text-xs font-bold text-stone-900 mb-1">
+                <span>⛓️ Haulage Cable & Brakes (<span id="shop-cable-pct">92</span>%)</span>
+                <span class="font-typewriter text-sky-900">Roebling Steel</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mb-2">Pine-tar lubrication & wire splicing prevents catastrophic snap events.</p>
+              <div class="flex gap-2">
+                <button onclick="repairCable(15, 6)" class="btn-brass flex-1 py-1.5 px-2 rounded text-xs cursor-pointer">+15% Grease ($6.00)</button>
+                <button onclick="repairCable(40, 14)" class="btn-brass flex-1 py-1.5 px-2 rounded text-xs cursor-pointer">+40% Splice ($14.00)</button>
+              </div>
+            </div>
+
+            <!-- Civic PR / Fitger's Reception -->
+            <div class="bg-amber-950/5 p-2.5 rounded border border-amber-900/20">
+              <div class="flex justify-between text-xs font-bold text-stone-900 mb-1">
+                <span>🍺 Sponsor Fitger’s Civic Social (<span id="shop-rep-pct">75</span>%)</span>
+                <span class="font-typewriter text-emerald-900">+12% Standing</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mb-2">Buy a round of Fitger’s Rex Imperial at the Spalding Hotel to soothe nervous aldermen.</p>
+              <button onclick="boostReputation()" class="btn-slate w-full py-1.5 px-2 rounded text-xs font-typewriter cursor-pointer">
+                Host Reception ($10.00 ➔ +12% Civic Standing)
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-amber-900/30">
+            <button onclick="advanceToNextDay()" class="btn-brass w-full py-2.5 px-4 rounded-lg text-sm uppercase tracking-wider cursor-pointer">
+              Pay Wages & Begin Next Morning ➔
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: END-OF-DAY DULUTH HERALD LEDGER & DEPOT UPKEEP -->
-  <div class="modal-backdrop hidden" id="dayEndModal">
-    <div class="victorian-modal">
-      <div class="modal-kicker">THE DULUTH HERALD • EVENING EDITION</div>
-      <h2 id="dayEndTitle">End of Day 1 Ledger</h2>
-      <p style="font-size: 0.88rem; color: var(--ink-muted); text-align: center;" id="dayEndSubtitle">
-        The powerhouse boilers are banked for the night overlooking Lake Superior.
-      </p>
-      <table class="ledger-table" id="dayLedgerTable"></table>
-
-      <div class="depot-shop-row">
-        <button id="btnDayCoal" class="btn-brass">🪨 Fill Coal Bin ($14)</button>
-        <button id="btnDayCable" class="btn-brass">⛓️ Overhaul Cable ($16)</button>
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CATASTROPHE / GAME OVER / VICTORY DISPATCH                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-gameover" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="brass-frame max-w-2xl w-full p-5 sm:p-7 text-amber-100 my-auto max-h-[94vh] overflow-y-auto">
+      <div class="text-center border-b border-amber-600/50 pb-4 mb-4">
+        <div id="gameover-badge" class="inline-block px-3 py-1 rounded text-xs font-typewriter uppercase tracking-widest bg-rose-900 text-rose-100 border border-rose-400 mb-2">
+          CATASTROPHIC DISPATCH FAILURE
+        </div>
+        <h2 id="gameover-title" class="font-display text-2xl sm:text-3xl font-black text-amber-200">
+          THE GREAT 7TH AVENUE RUNAWAY
+        </h2>
+        <p id="gameover-subtitle" class="text-sm text-amber-100/80 italic mt-1">
+          Duluth News Tribune Extra Edition — 1905
+        </p>
       </div>
 
-      <div class="modal-actions">
-        <button id="btnNextDay" class="btn-pine" style="width: 100%; padding: 12px; font-size: 1rem;">
-          Begin Next Shift Morning →
+      <div class="parchment-card p-4 text-stone-900 mb-4">
+        <p id="gameover-story" class="text-sm sm:text-base leading-relaxed mb-3">
+          With a sound like a cannon shot echoing off Point of Rocks, the frayed Roebling haulage cable parted mid-slope...
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-amber-950/10 p-2.5 rounded border border-amber-900/20 text-center font-typewriter text-xs">
+          <div>
+            <div class="text-stone-600">Days Operated</div>
+            <div id="end-stat-days" class="font-bold text-base text-stone-900">1</div>
+          </div>
+          <div>
+            <div class="text-stone-600">Final Treasury</div>
+            <div id="end-stat-cash" class="font-bold text-base text-emerald-900">$0.00</div>
+          </div>
+          <div>
+            <div class="text-stone-600">Souls Hauled</div>
+            <div id="end-stat-hauled" class="font-bold text-base text-stone-900">0</div>
+          </div>
+          <div>
+            <div class="text-stone-600">Fatalities</div>
+            <div id="end-stat-dead" class="font-bold text-base text-rose-800">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombstones List -->
+      <div id="gameover-tombstones-wrap" class="mb-4">
+        <h3 class="font-display text-sm font-bold text-amber-300 uppercase tracking-wider mb-2">
+          🪦 Zenith City Memorial Roll (Oregon Trail Registry)
+        </h3>
+        <div id="gameover-tombstones" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">
+          <!-- Tombstones injected -->
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="copyTelegraphSummary()" id="btn-copy-summary" class="btn-slate flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-typewriter cursor-pointer">
+          📋 Copy Telegraph Summary to Share
+        </button>
+        <button onclick="resetGameImmediate()" class="btn-brass flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm uppercase cursor-pointer">
+          🚂 Start Fresh 1905 Dispatch
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 4: CONDUCTOR'S 1905 RULEBOOK -->
-  <div class="modal-backdrop" id="rulesModal">
-    <div class="victorian-modal">
-      <div class="modal-kicker">DULUTH INCLINE RAILWAY CO. • EST. 1891</div>
-      <h2>Superintendent's Operating Manual</h2>
-      <p class="event-narrative">
-        Welcome to the powerhouse at 7th Avenue West. Two red-and-gold pavilion cars share a single 1½-inch steel cable ascending Duluth's steep gabbro bluff to Highland Station.
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: MEMORIAL VIEWER (MID-GAME)                                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-memorials" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="parchment-card max-w-lg w-full p-5 border-4 border-stone-800">
+      <div class="flex justify-between items-center border-b border-stone-400 pb-2 mb-3">
+        <h3 class="font-display text-lg font-bold text-stone-900">🪦 Forest Hill Cemetery Ledger</h3>
+        <button onclick="closeMemorialModal()" class="text-stone-700 hover:text-black font-bold text-lg cursor-pointer px-2">✕</button>
+      </div>
+      <p class="text-xs text-stone-600 mb-3 italic">
+        “In 1905 Duluth, gravity is unforgiving and Lake Superior winds take no prisoners.”
       </p>
-      <table class="ledger-table">
-        <tr>
-          <td><strong>⚖️ Counterbalance Physics</strong></td>
-          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
-            Heavy freight (2,400 lbs) going down pulls heavy uphill loads nearly for free. Imbalanced runs burn extra <strong>Coal</strong> and strain the <strong>Cable</strong>.
-          </td>
-        </tr>
-        <tr>
-          <td><strong>🧳 People vs. Freight</strong></td>
-          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
-            <strong>Passengers</strong> (1 slot, $1.50) are impatient—leaving them behind lowers <strong>Civic Reputation</strong>. <strong>Crates</strong> (3 slots, $9–$14) are patient and heavy.
-          </td>
-        </tr>
-        <tr>
-          <td><strong>🌲 Minnesota Hazards</strong></td>
-          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
-            Watch for black bears, deer herds, Lake Superior sleet, and civic dilemmas. Your choices shape your reputation and treasury!
-          </td>
-        </tr>
-      </table>
-      <div class="modal-actions">
-        <button id="btnCloseRules" class="btn-pine" style="padding: 11px 28px; font-size: 1rem;">Take Command of the Line</button>
-        <button id="btnNewCareer" class="btn-burgundy">New Career (Reset)</button>
+      <div id="memorial-modal-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+        <div class="text-xs text-stone-500 italic text-center py-6">No fatalities yet! Keep the cable greased and the boiler stoked.</div>
+      </div>
+      <div class="mt-4 text-right">
+        <button onclick="closeMemorialModal()" class="btn-slate px-4 py-1.5 rounded text-xs font-typewriter cursor-pointer">Close Ledger</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 5: TELEGRAPH DISPATCH SOCIAL SHARE CLIPPING -->
-  <div class="modal-backdrop hidden" id="shareModal">
-    <div class="victorian-modal">
-      <div class="modal-kicker">WESTERN UNION TELEGRAPH • DULUTH, MINN.</div>
-      <h2>Official Dispatch Record</h2>
-      <p style="text-align: center; font-size: 0.85rem; color: var(--ink-muted);">
-        Copy or share your 1905 Duluth Incline Railway superintendent standing:
-      </p>
-      <div class="newspaper-clipping" id="shareClipping"></div>
-      <div class="modal-actions">
-        <button id="btnCopyShare" class="btn-brass">📋 Copy Dispatch</button>
-        <button id="btnNativeShare" class="btn-pine">📤 Share Record...</button>
-        <button id="btnCloseShare">Close</button>
-      </div>
-    </div>
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="hidden fixed bottom-4 right-4 z-50 bg-stone-950 text-amber-200 border-2 border-amber-500 px-4 py-2.5 rounded-lg shadow-2xl font-typewriter text-xs max-w-sm">
   </div>
-
-  <div class="toast" id="toast">Dispatch copied to clipboard!</div>
 
   <script>
-    /* ==========================================================================
-       DULUTH INCLINE RAILWAY (1905) — STRATEGIC ENGINE, EVENTS & CANVAS
-       ========================================================================== */
-    (function () {
-      "use strict";
+    /**
+     * ============================================================================
+     * DULUTH INCLINE RAILWAY (1905 DISPATCH EDITION)
+     * Complete Single-File Simulation Engine
+     * ============================================================================
+     */
 
-      const SAVE_KEY = "duluth_incline_1905_v1";
+    // --- PROCEDURAL WEB AUDIO ENGINE (No external audio files required) ---
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
 
-      // --- WEB AUDIO BRASS BELL, STEAM HISS & CABLE CLICK-CLACK ---
-      const Sound = {
-        ctx: null,
-        muted: false,
-        init() {
-          if (!this.ctx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) this.ctx = new Ctx();
-          }
-          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
-        },
-        playTone(freq, type, dur, vol = 0.11, endFreq = null) {
-          if (this.muted) return;
-          this.init();
-          if (!this.ctx) return;
-          try {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, this.ctx.currentTime + dur);
-            gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start();
-            osc.stop(this.ctx.currentTime + dur);
-          } catch (e) {}
-        },
-        brassBell() {
-          this.playTone(932, "sine", 0.55, 0.13);
-          setTimeout(() => this.playTone(1396, "sine", 0.45, 0.07), 65);
-        },
-        whistle() {
-          this.playTone(554, "triangle", 0.55, 0.14, 520);
-          setTimeout(() => this.playTone(415, "sawtooth", 0.55, 0.08, 395), 25);
-        },
-        coin() {
-          this.playTone(740, "sine", 0.11, 0.1);
-          setTimeout(() => this.playTone(1108, "sine", 0.24, 0.11), 85);
-        },
-        brake() {
-          this.playTone(145, "sawtooth", 0.35, 0.12, 65);
-        },
-        telegraph() {
-          this.playTone(620, "square", 0.08, 0.08);
-          setTimeout(() => this.playTone(620, "square", 0.14, 0.08), 120);
-        },
-        click() {
-          this.playTone(340, "triangle", 0.045, 0.05);
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
         }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function playBell() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.22].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1320, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(1290, now + offset + 0.45);
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.52);
+        });
+      }
+
+      function playSteamWhistle() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [440, 554.37, 659.25].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * 0.96, now);
+          osc.frequency.linearRampToValueAtTime(freq, now + 0.08);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.68);
+        });
+      }
+
+      function playClick() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.05);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playCash() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [987.77, 1318.51].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.12, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.26);
+        });
+      }
+
+      function playCableSnap() {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Metallic twang + low boom
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.9);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.0);
+      }
+
+      return {
+        playBell,
+        playSteamWhistle,
+        playClick,
+        playCash,
+        playCableSnap,
+        toggleMute: () => {
+          muted = !muted;
+          return muted;
+        },
+        isMuted: () => muted
       };
+    })();
 
-      // --- WEATHER CONDITIONS ---
-      const WEATHERS = [
-        { id: "clear", label: "☀️ Crisp Lake Superior Sun", icy: false, fog: 0.0, precip: "none" },
-        { id: "fog", label: "🌫️ Thick Harbor Fog", icy: false, fog: 0.46, precip: "none" },
-        { id: "sleet", label: "🧊 Freezing Drizzle off Superior", icy: true, fog: 0.16, precip: "rain" },
-        { id: "snow", label: "❄️ Lake Superior Nor'easter Snow", icy: true, fog: 0.3, precip: "snow" }
-      ];
+    // --- 1905 DULUTH ROSTER: NAMED PASSENGERS & HEAVY FREIGHT ---
+    const PASSENGER_POOL = [
+      { name: "Mayor Marcus Truelsen", role: "VIP Politician", weight: 210, slots: 1, fare: 3.00, icon: "🎩", quirk: "Inspecting whether the Aerial Transfer Bridge works." },
+      { name: "Mrs. Abernathy & Victrola", role: "Highland Matron", weight: 550, slots: 2, fare: 4.50, icon: " gramophone", emoji: "👵", quirk: "Refuses to part from her 400-lb mahogany Victrola." },
+      { name: "Sven Lindqvist", role: "Mesabi Timber Baron", weight: 230, slots: 1, fare: 3.25, icon: "🧔", quirk: "Carrying gold coins from the Vermilion Range." },
+      { name: "Sister Mary Agnes", role: "St. Mary's Hospital", weight: 145, slots: 1, fare: 1.50, icon: "⛪", quirk: "Carrying ether jars for Highland patients." },
+      { name: "Little Timmy & Smelt Pail", role: "Canal Park Urchin", weight: 110, slots: 1, fare: 1.00, icon: "🐟", quirk: "Eating raw Lake Superior smelt out of a tin bucket." },
+      { name: "Chester Congdon's Surveyor", role: "Glensheen Staff", weight: 185, slots: 1, fare: 2.50, icon: "📐", quirk: "Blueprints for Tischer Creek estate rolled under arm." },
+      { name: "Barnaby Finch", role: "Tribune Cub Reporter", weight: 160, slots: 1, fare: 1.75, icon: "📰", quirk: "Writing an exposé on railway brake safety." },
+      { name: "Dr. Thaddeus Pike", role: "Phrenologist", weight: 195, slots: 1, fare: 2.25, icon: "🧐", quirk: "Measures passengers' skulls mid-climb for 25¢." },
+      { name: "Miss Clara Lindstrom", role: "Opera Soprano", weight: 150, slots: 1, fare: 2.50, icon: " soprano", emoji: "💃", quirk: "Warming up high C's before her Lyceum Theatre debut." },
+      { name: "Old Man Henderson", role: "Retired Lighthouse Keeper", weight: 175, slots: 1, fare: 1.50, icon: "🏮", quirk: "Predicts gales by the ache in his left knee." },
+      { name: "Alderman Higgins", role: "City Council Skeptic", weight: 240, slots: 1, fare: 2.00, icon: "💼", quirk: "Threatens to revoke your charter if delayed." },
+      { name: "Two Finnish Sauna Builders", role: "West End Artisans", weight: 360, slots: 2, fare: 3.50, icon: "🪓", quirk: "Smell strongly of birch smoke and cedar." }
+    ];
 
-      const CRATE_TYPES = [
-        { name: "Timber Crate", pay: 10 },
-        { name: "Iron Ore Samples", pay: 13 },
-        { name: "Harbor Provisions", pay: 11 },
-        { name: "Mesabi Foundry Parts", pay: 14 }
-      ];
+    const FREIGHT_POOL = [
+      { name: "Fitger's Rex Beer Kegs", role: "Brewery Freight", weight: 2400, slots: 3, fare: 12.50, icon: "🍺", quirk: "Freshly brewed on East Superior Street. Handle gently!" },
+      { name: "Mesabi Iron Ore Samples", role: "Mining Assay", weight: 2800, slots: 3, fare: 14.00, icon: "⛏️", quirk: "Dense hematite bound for Duluth harbor railheads." },
+      { name: "Crate of Glensheen Marble", role: "Luxury Stone", weight: 2600, slots: 3, fare: 13.50, icon: "🏛️", quirk: "Italian marble slabs for Chester Congdon's foyer." },
+      { name: "Zenith City Ice Blocks", role: "Harbor Harvest", weight: 2200, slots: 3, fare: 10.50, icon: "🧊", quirk: "Cut from St. Louis Bay; dripping steadily." },
+      { name: "Suspiciously Ticking Crate", role: "Unmarked Parcel", weight: 1900, slots: 2, fare: 13.00, icon: "📦", quirk: "Probably just grandfather clocks... probably." },
+      { name: "Marshall-Wells Hardware", role: "Cast-Iron Stoves", weight: 2500, slots: 3, fare: 12.00, icon: "🔥", quirk: "Heavy potbelly stoves for Highland cottages." },
+      { name: "Pianos for Normal School", role: "Musical Freight", weight: 2100, slots: 3, fare: 11.50, icon: "🎹", quirk: "Two upright pianos strapped with hemp twine." }
+    ];
 
-      // --- DEFAULT STATE ---
-      const defaultState = {
-        cash: 120.0,
-        bestCash: 120.0,
-        coal: 100,
-        cable: 100,
-        rep: 70,
+    const WEATHER_TYPES = [
+      { name: "Crisp Lake Breeze", temp: "44°F", coalMod: 1.0, strainMod: 1.0, coldRisk: false, desc: "Clear view of the brand-new Aerial Transfer Bridge." },
+      { name: "Lake Superior Sea Fog", temp: "36°F", coalMod: 1.1, strainMod: 1.15, coldRisk: false, desc: "Pea-soup mist rolls off the harbor; rails are slick." },
+      { name: "Freezing November Drizzle", temp: "29°F", coalMod: 1.25, strainMod: 1.25, coldRisk: true, desc: "Glaze ice forms on the 18% grade! Heaters need coal." },
+      { name: "Early Mataafa Gale Warning", temp: "22°F", coalMod: 1.4, strainMod: 1.35, coldRisk: true, desc: "Howling northeast gale batters the hillside pavilion cars!" }
+    ];
+
+    const DATES_1905 = [
+      "Oct 28, 1905",
+      "Oct 29, 1905",
+      "Oct 30, 1905",
+      "Oct 31, 1905",
+      "Nov 1, 1905",
+      "Nov 2, 1905",
+      "Nov 3, 1905"
+    ];
+
+    // --- MID-SLOPE OREGON TRAIL-STYLE NARRATIVE EVENTS ---
+    const MID_SLOPE_EVENTS = [
+      {
+        id: "chester_bear",
+        icon: "🐻",
+        title: "Black Bear on the 7th Ave Trestle!",
+        desc: "A 400-pound black bear wandered down from Chester Park and is enthusiastically licking pine-tar grease off the center passing switch!",
+        choices: [
+          {
+            label: "Blast the Steam Whistle & Toss Little Timmy's Smelt (-1.0t Coal)",
+            apply: (state) => {
+              state.coal = Math.max(0, state.coal - 1.0);
+              state.reputation = Math.min(100, state.reputation + 4);
+              return { log: "The bear fled with Timmy's smelt pail! Passengers applauded (+4% Standing, -1.0t Coal)." };
+            }
+          },
+          {
+            label: "Full Steam Ahead! Don't Slow Down for Wildlife (+14% Cable Strain)",
+            apply: (state) => {
+              state.cable = Math.max(0, state.cable - 14);
+              const victim = pickRandomPassenger(state);
+              if (victim && Math.random() < 0.45) {
+                killCharacter(state, victim, "Leapt from the moving pavilion car in terror of a Chester Park black bear.");
+                return { log: `TRAGEDY: ${victim.name} panicked at the bear, jumped onto the trestle, and met an untimely end! (-14% Cable)` };
+              }
+              return { log: "The bear dove into the sumac bushes just in time! Heavy brake jolting strained the cable (-14%)." };
+            }
+          }
+        ]
+      },
+      {
+        id: "aerial_bridge_jam",
+        icon: "🌉",
+        title: "Aerial Transfer Bridge Gondola Stuck!",
+        desc: "Across the harbor, Duluth's brand-new 1905 Aerial Transfer Bridge has stalled mid-canal with 60 commuters! Your passengers crowd the downhill railing to gawk.",
+        choices: [
+          {
+            label: "Pause Mid-Slope for 3 Minutes of Sightseeing (+$6.00 Tips, -0.8t Coal)",
+            apply: (state) => {
+              state.treasury += 6.0;
+              state.coal = Math.max(0, state.coal - 0.8);
+              state.reputation = Math.min(100, state.reputation + 5);
+              return { log: "Tourists tipped generously for the bird's-eye view of the stalled bridge! (+$6.00, +5% Standing)" };
+            }
+          },
+          {
+            label: "Order Everyone Back to Seats & Yank the Throttle (-10% Cable)",
+            apply: (state) => {
+              state.cable = Math.max(0, state.cable - 10);
+              state.reputation = Math.max(0, state.reputation - 4);
+              return { log: "Passengers grumbled at your brusque dispatch manners (-4% Standing, -10% Cable)." };
+            }
+          }
+        ]
+      },
+      {
+        id: "fitgers_leak",
+        icon: "🍺",
+        title: "Sprung Bung on a Fitger's Beer Keg!",
+        desc: "A barrel of Fitger's Rex Imperial on the downhill car springs a geyser! Foam is cascading onto the brass brake lever and into Mrs. Abernathy's lap.",
+        choices: [
+          {
+            label: "Plug It With Conductor Gus's Wool Hat (-$3.00 Freight Refund, +3% Standing)",
+            apply: (state) => {
+              state.treasury = Math.max(0, state.treasury - 3.0);
+              state.reputation = Math.min(100, state.reputation + 3);
+              return { log: "Gus sacrificed his prized cap to save the brew. Fitger's thanked you (-$3.00, +3% Standing)." };
+            }
+          },
+          {
+            label: "Let the Beer Flow & Keep Running (-12% Cable Slip, Risk of Casualty)",
+            apply: (state) => {
+              state.cable = Math.max(0, state.cable - 12);
+              const victim = pickRandomPassenger(state);
+              if (victim && Math.random() < 0.4) {
+                killCharacter(state, victim, "Slipped on a cascade of Fitger's Rex Beer foam at 1,100 feet elevation.");
+                return { log: `DISASTER: ${victim.name} slipped on frothy Fitger's beer and tumbled down the 7th Ave embankment!` };
+              }
+              return { log: "The rails smelled like a brewery for three days and the brake shoes slipped wildly (-12% Cable)." };
+            }
+          }
+        ]
+      },
+      {
+        id: "sheet_ice",
+        icon: "❄️",
+        title: "Black Sheet Ice on Point of Rocks Grade!",
+        desc: "Sudden mist from Lake Superior has frozen solid on the rails. The downhill car is gaining momentum faster than the counterweight pulley expects!",
+        choices: [
+          {
+            label: "Drop Sandboxes & Bleed Steam Pressure (-1.3t Coal, -4% Cable)",
+            apply: (state) => {
+              state.coal = Math.max(0, state.coal - 1.3);
+              state.cable = Math.max(0, state.cable - 4);
+              return { log: "Gravel sandboxes bit into the ice and steadied the descent (-1.3t Coal, -4% Cable)." };
+            }
+          },
+          {
+            label: "Ride the Ice & Pray to St. Jude (+$5.00 Thrill Bonus, -18% Cable)",
+            apply: (state) => {
+              state.treasury += 5.0;
+              state.cable = Math.max(0, state.cable - 18);
+              if (Math.random() < 0.35) {
+                const victim = pickRandomPassenger(state);
+                if (victim) {
+                  killCharacter(state, victim, "Expired of acute Victorian fright during an icy 22-mph downhill slide.");
+                  return { log: `GRIM NEWS: ${victim.name} expired of sheer terror during the icy slide! (-18% Cable)` };
+                }
+              }
+              return { log: "The cars slewed sideways into the station buffers! White-knuckled passengers tipped $5.00 (-18% Cable)." };
+            }
+          }
+        ]
+      },
+      {
+        id: "ticking_parcel",
+        icon: "📦",
+        title: "The Unmarked Crate Starts Hissing!",
+        desc: "Halfway up the bluff, an unmarked wooden crate begins ticking furiously and emitting purple smoke.",
+        choices: [
+          {
+            label: "Heave the Crate Into the Ravine (-$8.00 Freight Loss, Safe)",
+            apply: (state) => {
+              state.treasury = Math.max(0, state.treasury - 8.0);
+              return { log: "You kicked the crate into a snowbank where it exploded harmlessly into 400 alarm clocks (-$8.00)." };
+            }
+          },
+          {
+            label: "Sit on the Crate to Muffle the Noise (+$8.00 Bonus, High Risk)",
+            apply: (state) => {
+              if (Math.random() < 0.45) {
+                state.cable = Math.max(0, state.cable - 15);
+                const victim = pickRandomPassenger(state);
+                if (victim) {
+                  killCharacter(state, victim, "Attempted to sit on a suspiciously ticking crate from Zenith City.");
+                  return { log: `KABOOM! ${victim.name} was launched skyward toward Superior, Wisconsin! (-15% Cable)` };
+                }
+              }
+              state.treasury += 8.0;
+              return { log: "It was just an over-wound cuckoo clock shipment! Delivered intact (+$8.00)." };
+            }
+          }
+        ]
+      }
+    ];
+
+    // --- GAME STATE ---
+    let gameState = null;
+
+    function createInitialState() {
+      return {
         day: 1,
-        hour: 8, // 08:00 AM -> 18:00 (6:00 PM) end of shift
-        trips: 0,
-        totalPax: 0,
-        totalTons: 0,
-        dayEarnings: 0,
-        dayExpenses: 0,
-        dayTrips: 0,
-        // Car A starts at Bottom (pos=0), Car B starts at Top (pos=1)
-        carA: { pos: 0, pax: 0, crates: [] },
-        carB: { pos: 1, pax: 0, crates: [] },
-        moving: false,
-        dir: 1, // 1: CarA climbs 0->1, CarB descends 1->0; -1: opposite
-        pace: "steady", // 'steady' (6 mph) | 'brisk' (10 mph)
-        weatherIdx: 0,
-        topQueue: { pax: 4, crates: [10, 11] },
-        botQueue: { pax: 5, crates: [12] },
-        eventTriggeredThisRun: false,
-        pausedForModal: false,
-        seenRules: false
+        maxDays: 7,
+        endlessMode: false,
+        runOfDay: 1, // 3 runs per day
+        treasury: 65.00,
+        coal: 12.0,
+        maxCoal: 20.0,
+        cable: 92,
+        reputation: 75,
+        throttle: 'steady', // 'steady' | 'brisk' | 'reckless'
+        weatherIndex: 0,
+        coalPrice: 3.50,
+        dailyWages: 14.00,
+        totalHauled: 0,
+        casualties: [], // { name, role, day, cause }
+        todaysCasualties: [],
+        todaysRevenue: 0,
+        todaysHighlights: [],
+        queueDowntown: [],
+        queueHighland: [],
+        car1: [], // Uphill
+        car2: [], // Downhill
+        logs: [
+          "06:30 AM — Boiler lit at 7th Ave West Powerhouse. Steam pressure nominal.",
+          "06:45 AM — Crowds gathering downtown to see the new 1905 Aerial Transfer Bridge."
+        ],
+        isRunning: false,
+        runProgress: 0, // 0 to 1
+        gameOver: false
       };
+    }
 
-      let state = JSON.parse(JSON.stringify(defaultState));
-      let lastTs = 0;
-      let wheelAngle = 0;
-      let wavePhase = 0;
-      let chugTimer = 0;
-      let particles = [];
-      let canvasPopups = [];
+    // --- SAVE / LOAD ---
+    const SAVE_KEY = "duluth_incline_1905_save_v1";
 
-      // --- LOCALSTORAGE PERSISTENCE ---
-      function loadSave() {
-        try {
-          const raw = localStorage.getItem(SAVE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
-            state.moving = false;
-            state.pausedForModal = false;
-            if (state.carA.pos < 0.5) {
-              state.carA.pos = 0;
-              state.carB.pos = 1;
-            } else {
-              state.carA.pos = 1;
-              state.carB.pos = 0;
-            }
-          }
-        } catch (e) {}
+    function saveGame() {
+      if (!gameState) return;
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        // Ignore storage quota errors
       }
+    }
 
-      function saveGame() {
-        try {
-          if (state.cash > state.bestCash) state.bestCash = Number(state.cash.toFixed(2));
-          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      // --- WEIGHT & SLOT HELPERS ---
-      function getSlots(car) {
-        return car.pax * 1 + car.crates.length * 3;
-      }
-
-      function getWeightLbs(car) {
-        return car.pax * 150 + car.crates.length * 2400;
-      }
-
-      function getDockedCars() {
-        const aAtBot = state.carA.pos < 0.5;
-        return {
-          botCar: aAtBot ? state.carA : state.carB,
-          topCar: aAtBot ? state.carB : state.carA
-        };
-      }
-
-      function getRunProjection() {
-        const { topCar, botCar } = getDockedCars();
-        const upCar = state.moving ? (state.dir === 1 ? state.carA : state.carB) : botCar;
-        const downCar = state.moving ? (state.dir === 1 ? state.carB : state.carA) : topCar;
-
-        const upLbs = getWeightLbs(upCar);
-        const downLbs = getWeightLbs(downCar);
-        const diffLbs = upLbs - downLbs; // Positive means uphill is heavier
-        const absDiff = Math.abs(diffLbs);
-        const balanced = absDiff <= 2550;
-
-        // Coal burn & cable wear formulas
-        const paceCoal = state.pace === "brisk" ? 5 : 2;
-        const imbalanceCoal = balanced ? 2 : Math.min(16, 3 + Math.round((absDiff - 2550) / 750));
-        const coalBurn = paceCoal + imbalanceCoal;
-
-        const paceWear = state.pace === "brisk" ? 4 : 1;
-        const weatherWear = WEATHERS[state.weatherIdx].icy ? 2 : 0;
-        const imbalanceWear = balanced ? 1 : Math.min(10, 2 + Math.round((absDiff - 2550) / 1100));
-        const cableWear = paceWear + weatherWear + imbalanceWear;
-
-        return { upLbs, downLbs, diffLbs, absDiff, balanced, coalBurn, cableWear };
-      }
-
-      // --- LOADING & UNLOADING ---
-      function boardItem(station, kind) {
-        if (state.moving || state.pausedForModal) return;
-        const { topCar, botCar } = getDockedCars();
-        const car = station === "top" ? topCar : botCar;
-        const queue = station === "top" ? state.topQueue : state.botQueue;
-
-        if (kind === "pax") {
-          if (queue.pax <= 0 || getSlots(car) + 1 > 12) return;
-          queue.pax--;
-          car.pax++;
-        } else {
-          if (queue.crates.length <= 0 || getSlots(car) + 3 > 12) return;
-          const crateVal = queue.crates.shift();
-          car.crates.push(crateVal);
-        }
-        Sound.click();
-        updateUI();
-      }
-
-      function clearCar(station) {
-        if (state.moving || state.pausedForModal) return;
-        const { topCar, botCar } = getDockedCars();
-        const car = station === "top" ? topCar : botCar;
-        const queue = station === "top" ? state.topQueue : state.botQueue;
-        if (car.pax === 0 && car.crates.length === 0) return;
-
-        queue.pax += car.pax;
-        queue.crates.push(...car.crates);
-        car.pax = 0;
-        car.crates = [];
-        Sound.click();
-        updateUI();
-      }
-
-      // --- DISPATCH & EMERGENCY STOP ---
-      function handleDispatchClick() {
-        if (state.pausedForModal) return;
-
-        if (state.moving) {
-          // Emergency Stop
-          state.moving = false;
-          state.cable = Math.max(0, state.cable - 4);
-          Sound.brake();
-          setTicker("EMERGENCY BRAKE APPLIED! Cars halted mid-grade (-4% brake wear).");
-          updateUI();
-          return;
-        }
-
-        if (state.coal <= 2) {
-          setTicker("⚠️ Boiler coal exhausted! Purchase coal using the gauge button above before departing.");
-          return;
-        }
-
-        if (state.cable <= 5) {
-          setTicker("⚠️ Cable & brake condition critical! Service the cable above before departing.");
-          return;
-        }
-
-        // Check if starting fresh from a station
-        if (state.carA.pos <= 0.02 || state.carA.pos >= 0.98) {
-          state.dir = state.carA.pos <= 0.02 ? 1 : -1;
-          state.eventTriggeredThisRun = false;
-
-          // Impatient passenger penalty if leaving waiting commuters behind
-          const leftBehind = state.topQueue.pax + state.botQueue.pax;
-          if (leftBehind >= 4) {
-            const repLoss = Math.min(6, Math.floor(leftBehind / 3));
-            state.rep = Math.max(0, state.rep - repLoss);
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.treasury === 'number') {
+            gameState = parsed;
+            gameState.isRunning = false;
+            gameState.runProgress = 0;
+            return true;
           }
         }
+      } catch (e) {}
+      return false;
+    }
 
-        state.moving = true;
-        Sound.brassBell();
-        const paceTxt = state.pace === "brisk" ? "Brisk 10 mph" : "Steady 6 mph";
-        setTicker(`🔔 Dispatch bell rung! Cars underway at ${paceTxt}.`);
-        updateUI();
-      }
+    // --- POPULATE STATION QUEUES ---
+    let uidCounter = 1;
+    function generateStationQueues() {
+      gameState.queueDowntown = [];
+      gameState.queueHighland = [];
 
-      // --- OREGON TRAIL-STYLE NARRATIVE EVENTS ---
-      const DECISION_EVENTS = [
-        {
-          id: "black_bear",
-          kicker: "WILDLIFE HAZARD • 4TH STREET TRESTLE",
-          title: "Black Bear on the Cedar Ties",
-          art: "🐻🌲🛤️",
-          caption: "A 400-lb Minnesota black bear lounges across the downhill rail.",
-          narrative:
-            "As the red pavilion cars pass 4th Street, your lookout spots a glossy 400-pound black bear sniffing axle grease right between the tracks. Passengers lean out the brass windows in excitement.",
-          choices: [
-            {
-              title: "A. Sound the brass steam whistle & creep slowly",
-              tradeoff: "Burns +5% Coal • High chance the bear ambles into the birches safely",
-              resolve() {
-                state.coal = Math.max(0, state.coal - 5);
-                Sound.whistle();
-                if (Math.random() < 0.85) {
-                  state.rep = Math.min(100, state.rep + 3);
-                  return {
-                    title: "Bear Retreats Into the Pines",
-                    text: "Two long blasts of your brass whistle echo off the gabbro cliffs. The bear grunts and lopes harmlessly into the brush.",
-                    delta: "-5% Coal • +3% Civic Reputation"
-                  };
-                } else {
-                  state.cable = Math.max(0, state.cable - 4);
-                  return {
-                    title: "Stubborn Bruin Delays the Line",
-                    text: "The bear refuses to budge for ten minutes, forcing extra boiler pressure and brake holding before it finally wanders off.",
-                    delta: "-5% Coal • -4% Cable & Brakes"
-                  };
-                }
-              }
-            },
-            {
-              title: "B. Throw hard-stop brakes & send brakeman with lantern",
-              tradeoff: "Wears -6% Brakes • Guaranteed safe, earns +6% Civic Reputation",
-              resolve() {
-                state.cable = Math.max(0, state.cable - 6);
-                state.rep = Math.min(100, state.rep + 6);
-                Sound.brake();
-                return {
-                  title: "Textbook Safety Commended",
-                  text: "Your brakeman waves a red oil lantern and escorts the bear off the trestle. The Duluth Herald praises your calm leadership.",
-                  delta: "-6% Cable & Brakes • +6% Civic Reputation"
-                };
-              }
-            },
-            {
-              title: "C. Keep full momentum & clang the foot-bell",
-              tradeoff: "No coal lost • Risky! Could clip the bear or jolt passengers",
-              resolve() {
-                Sound.brassBell();
-                if (Math.random() < 0.45) {
-                  state.rep = Math.min(100, state.rep + 2);
-                  return {
-                    title: "Narrow Escape!",
-                    text: "The bear bolts at the final second! Your schedule holds, though several ladies in the front parlor nearly faint.",
-                    delta: "Schedule Held • +2% Civic Reputation"
-                  };
-                } else {
-                  state.cash = Math.max(0, state.cash - 14);
-                  state.cable = Math.max(0, state.cable - 10);
-                  state.rep = Math.max(0, state.rep - 8);
-                  return {
-                    title: "Emergency Jolt & Cowcatcher Damage!",
-                    text: "You graze a timber buffer slamming the emergency lever at the last instant. Repairs and passenger refunds cost $14.00.",
-                    delta: "-$14.00 Treasury • -10% Cable • -8% Reputation"
-                  };
-                }
-              }
-            }
-          ]
-        },
-        {
-          id: "freezing_drizzle",
-          kicker: "LAKE SUPERIOR WEATHER SQUALL",
-          title: "Freezing Drizzle Glazing the Rails",
-          art: "🧊🌧️⛵",
-          caption: "A cold mist rolls off Lake Superior, coating the steel rails in glare ice.",
-          narrative:
-            "Halfway up the 18% incline, freezing drizzle turns the steel rails slick as glass. The guide wheels begin to chatter as the wind howls off the harbor.",
-          choices: [
-            {
-              title: "A. Drop heated sand boxes & shift to Steady 6 mph",
-              tradeoff: "Costs $4.00 for sand • Safe, steady arrival",
-              resolve() {
-                state.cash = Math.max(0, state.cash - 4);
-                state.dayExpenses += 4;
-                state.pace = "steady";
-                state.rep = Math.min(100, state.rep + 3);
-                return {
-                  title: "Grit & Steam Conquer the Ice",
-                  text: "Heated lake sand bites into the glazed steel rails. Both cars glide smoothly into their pavilions right on time.",
-                  delta: "-$4.00 Sand • Pace set to 6 mph • +3% Reputation"
-                };
-              }
-            },
-            {
-              title: "B. Press onward at current speed without sanding",
-              tradeoff: "Free • High risk of sliding past the station bumper!",
-              resolve() {
-                if (state.pace === "steady" && Math.random() < 0.55) {
-                  return {
-                    title: "Careful Hand-Braking Holds",
-                    text: "By feathering the brass brake wheel, your gripman brings the car to a halt inches from the wooden platform.",
-                    delta: "No Cost • Safe Arrival"
-                  };
-                } else {
-                  state.cable = Math.max(0, state.cable - 12);
-                  state.rep = Math.max(0, state.rep - 7);
-                  state.cash = Math.max(0, state.cash - 8);
-                  return {
-                    title: "Skidded Into Spring Bumpers!",
-                    text: "The car slides 15 feet past the mark, striking the spring buffers! Bumper adjustment costs $8.00.",
-                    delta: "-$8.00 Treasury • -12% Cable & Brakes • -7% Reputation"
-                  };
-                }
-              }
-            },
-            {
-              title: "C. Hold cars mid-slope until the squall passes",
-              tradeoff: "Protects equipment • Impatient commuters lose -6% Reputation",
-              resolve() {
-                state.rep = Math.max(0, state.rep - 6);
-                state.weatherIdx = 0; // Clears after waiting
-                return {
-                  title: "Weathered the Squall",
-                  text: "You lock the drum brakes for twenty minutes until sunlight breaks over Minnesota Point. Machinery is unharmed, though commuters grumble.",
-                  delta: "-6% Civic Reputation • Weather Cleared"
-                };
-              }
-            }
-          ]
-        },
-        {
-          id: "hospital_crate",
-          kicker: "CIVIC EMERGENCY DISPATCH",
-          title: "Urgent St. Luke's Hospital Supply Crate",
-          art: "🏥📦⚡",
-          caption: "Highland Medical Pavilion • Urgent Surgical Ether & Bandages",
-          narrative:
-            "A breathless messenger runs onto 7th Avenue Depot with a heavy crate of surgical ether and bandages bound for St. Luke's Hospital up the hill—but your downhill counterweight car is nearly empty!",
-          choices: [
-            {
-              title: "A. Stoke the furnace & haul it uphill unbalanced now",
-              tradeoff: "Burns -18% Coal & -6% Cable • Earns +$24.00 & +10% Reputation",
-              resolve() {
-                state.coal = Math.max(0, state.coal - 18);
-                state.cable = Math.max(0, state.cable - 6);
-                state.cash += 24;
-                state.dayEarnings += 24;
-                state.rep = Math.min(100, state.rep + 10);
-                Sound.coin();
-                return {
-                  title: "Life-Saving Run Commended by Mayor!",
-                  text: "Black smoke billows from the 7th Ave stack as the powerhouse hauls the heavy crate straight up the bluff. The hospital board rewards you $24.00.",
-                  delta: "+$24.00 Treasury • +10% Reputation • -18% Coal • -6% Cable"
-                };
-              }
-            },
-            {
-              title: "B. Delay 10 minutes to load granite ballast stones downhill",
-              tradeoff: "Balanced load (-4% Coal) • Earns +$14.00 & +4% Reputation",
-              resolve() {
-                state.coal = Math.max(0, state.coal - 4);
-                state.cash += 14;
-                state.dayEarnings += 14;
-                state.rep = Math.min(100, state.rep + 4);
-                Sound.coin();
-                return {
-                  title: "Smart Engineering",
-                  text: "Crewmen quickly roll granite cobbles onto the Highland car to balance the load. The supplies arrive safely with minimal strain.",
-                  delta: "+$14.00 Treasury • +4% Reputation • -4% Coal"
-                };
-              }
-            },
-            {
-              title: "C. Decline the heavy crate until freight hours",
-              tradeoff: "Saves all coal & cable • Costs -10% Civic Reputation",
-              resolve() {
-                state.rep = Math.max(0, state.rep - 10);
-                return {
-                  title: "Doctors Forced to Hire Horse Dray",
-                  text: "The messenger hires a slow horse team to wind up the muddy hill roads. Citizens criticize the railway's lack of civic spirit.",
-                  delta: "-10% Civic Reputation"
-                };
-              }
-            }
-          ]
-        },
-        {
-          id: "lumber_baron",
-          kicker: "GILDED AGE PROPOSITION",
-          title: "The Lumber Baron's Private Party",
-          art: "🎩💵🥂",
-          caption: "Highland Avenue • Wealthy Timber Magnate & Hunting Gear",
-          narrative:
-            "A prominent Duluth timber magnate steps onto the platform waving three $10 gold pieces. He demands you bump ten waiting dockworkers off the car so his private hunting party and hound crates can ride alone.",
-          choices: [
-            {
-              title: "A. Accept the baron's $30.00 gold & bump the workers",
-              tradeoff: "+$30.00 Treasury • -14% Civic Reputation",
-              resolve() {
-                state.cash += 30;
-                state.dayEarnings += 30;
-                state.rep = Math.max(0, state.rep - 14);
-                Sound.coin();
-                return {
-                  title: "Gold in the Safe, Boos on the Platform",
-                  text: "The magnate tips his silk top hat as the pavilion doors slide shut, leaving angry dockworkers shouting on the wooden steps.",
-                  delta: "+$30.00 Treasury • -14% Civic Reputation"
-                };
-              }
-            },
-            {
-              title: "B. Honor first-come, first-served public tickets",
-              tradeoff: "+$12.00 regular fares • +8% Civic Reputation",
-              resolve() {
-                state.cash += 12;
-                state.dayEarnings += 12;
-                state.rep = Math.min(100, state.rep + 8);
-                Sound.coin();
-                return {
-                  title: "A Railway for All of Duluth",
-                  text: "The workers cheer as they board in order. Even the lumber baron grudgingly respects your integrity and buys a regular ticket for the next car.",
-                  delta: "+$12.00 Treasury • +8% Civic Reputation"
-                };
-              }
-            },
-            {
-              title: "C. Squeeze everyone aboard over the safety limit",
-              tradeoff: "+$22.00 fares • Severe -12% Cable Strain!",
-              resolve() {
-                state.cash += 22;
-                state.dayEarnings += 22;
-                state.cable = Math.max(0, state.cable - 12);
-                Sound.coin();
-                return {
-                  title: "Groaning Timbers & Heavy Fares",
-                  text: "The pavilion springs sag under the extra weight and the steel haulage rope hums tight as a banjo string, but you pocket every fare.",
-                  delta: "+$22.00 Treasury • -12% Cable & Brakes"
-                };
-              }
-            }
-          ]
-        },
-        {
-          id: "deer_herd",
-          kicker: "DUSK ON THE BLUFF",
-          title: "White-Tailed Deer Herd at Mesaba Ave",
-          art: "🦌🦌🌅",
-          caption: "Golden sunset over St. Louis Bay as six deer cross the grade",
-          narrative:
-            "As twilight settles over Lake Superior, a herd of white-tailed deer freezes in the warm glow of your car's brass headlamp near the Mesaba Avenue crossing.",
-          choices: [
-            {
-              title: "A. Dim the brass headlamp & ring softly",
-              tradeoff: "Gentle pause (-2% Coal) • Passengers delighted (+5% Reputation)",
-              resolve() {
-                state.coal = Math.max(0, state.coal - 2);
-                state.rep = Math.min(100, state.rep + 5);
-                return {
-                  title: "A Magical Minnesota Evening",
-                  text: "Without the blinding glare, the deer bound gracefully up the hillside. Commuters applaud the unforgettable view.",
-                  delta: "-2% Coal • +5% Civic Reputation"
-                };
-              }
-            },
-            {
-              title: "B. Blast the steam whistle to scatter them",
-              tradeoff: "No delay • Startles nearby neighborhood (-2% Reputation)",
-              resolve() {
-                state.rep = Math.max(0, state.rep - 2);
-                Sound.whistle();
-                return {
-                  title: "Tracks Cleared Instantly",
-                  text: "The shrill whistle echoes across West Duluth, scattering the deer in seconds so you keep tight schedule.",
-                  delta: "On Schedule • -2% Civic Reputation"
-                };
-              }
-            }
-          ]
-        }
-      ];
-
-      function openDecisionEvent() {
-        const ev = DECISION_EVENTS[Math.floor(Math.random() * DECISION_EVENTS.length)];
-        state.moving = false;
-        state.pausedForModal = true;
-        Sound.telegraph();
-
-        document.getElementById("eventKicker").textContent = ev.kicker;
-        document.getElementById("eventTitle").textContent = ev.title;
-        document.getElementById("eventArt").textContent = ev.art;
-        document.getElementById("eventCaption").textContent = ev.caption;
-        document.getElementById("eventNarrative").textContent = ev.narrative;
-
-        const choicesBox = document.getElementById("eventChoices");
-        choicesBox.innerHTML = "";
-
-        ev.choices.forEach((choice) => {
-          const btn = document.createElement("button");
-          btn.className = "choice-card-btn";
-          btn.innerHTML = `
-            <span class="choice-title">${choice.title}</span>
-            <span class="choice-tradeoff">${choice.tradeoff}</span>
-          `;
-          btn.addEventListener("click", () => {
-            const res = choice.resolve();
-            document.getElementById("eventModal").classList.add("hidden");
-            showOutcome(res.title, res.text, res.delta);
-            updateUI();
-          });
-          choicesBox.appendChild(btn);
+      // Downtown (Uphill): Mostly passengers + occasional freight
+      const downCount = 5 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < downCount; i++) {
+        const isFreight = i === downCount - 1 && Math.random() < 0.45;
+        const pool = isFreight ? FREIGHT_POOL : PASSENGER_POOL;
+        const template = pool[Math.floor(Math.random() * pool.length)];
+        gameState.queueDowntown.push({
+          uid: 'item_' + (uidCounter++),
+          type: isFreight ? 'freight' : 'passenger',
+          name: template.name,
+          role: template.role,
+          weight: template.weight,
+          slots: template.slots,
+          fare: template.fare,
+          icon: template.emoji || template.icon,
+          quirk: template.quirk
         });
-
-        document.getElementById("eventModal").classList.remove("hidden");
-        updateUI();
       }
 
-      function showOutcome(title, text, delta) {
-        document.getElementById("outcomeTitle").textContent = title;
-        document.getElementById("outcomeText").textContent = text;
-        document.getElementById("outcomeDelta").textContent = delta;
-        document.getElementById("outcomeModal").classList.remove("hidden");
+      // Highland (Downhill): Heavy freight crates + downhill commuters
+      const highCount = 5 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < highCount; i++) {
+        const isFreight = i < 3; // Ensure good counterweight freight options at Highland
+        const pool = isFreight ? FREIGHT_POOL : PASSENGER_POOL;
+        const template = pool[Math.floor(Math.random() * pool.length)];
+        gameState.queueHighland.push({
+          uid: 'item_' + (uidCounter++),
+          type: isFreight ? 'freight' : 'passenger',
+          name: template.name,
+          role: template.role,
+          weight: template.weight,
+          slots: template.slots,
+          fare: template.fare,
+          icon: template.emoji || template.icon,
+          quirk: template.quirk
+        });
+      }
+    }
+
+    // --- BOARDING & UNLOADING LOGIC ---
+    function getCarStats(carArray) {
+      let slots = 0;
+      let weight = 0;
+      let fare = 0;
+      for (const item of carArray) {
+        slots += item.slots;
+        weight += item.weight;
+        fare += item.fare;
+      }
+      return { slots, weight, fare };
+    }
+
+    function boardItem(station, uid) {
+      if (gameState.isRunning || gameState.gameOver) return;
+      SoundFX.playClick();
+
+      if (station === 'downtown') {
+        const idx = gameState.queueDowntown.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const item = gameState.queueDowntown[idx];
+        const stats = getCarStats(gameState.car1);
+        if (stats.slots + item.slots > 12) {
+          showToast("Car No. 1 (Uphill) is at 12-slot capacity!");
+          return;
+        }
+        gameState.queueDowntown.splice(idx, 1);
+        gameState.car1.push(item);
+      } else {
+        const idx = gameState.queueHighland.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const item = gameState.queueHighland[idx];
+        const stats = getCarStats(gameState.car2);
+        if (stats.slots + item.slots > 12) {
+          showToast("Car No. 2 (Downhill) is at 12-slot capacity!");
+          return;
+        }
+        gameState.queueHighland.splice(idx, 1);
+        gameState.car2.push(item);
+      }
+      renderAll();
+    }
+
+    function unboardItem(carNum, uid) {
+      if (gameState.isRunning || gameState.gameOver) return;
+      SoundFX.playClick();
+
+      if (carNum === 1) {
+        const idx = gameState.car1.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const [item] = gameState.car1.splice(idx, 1);
+        gameState.queueDowntown.push(item);
+      } else {
+        const idx = gameState.car2.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const [item] = gameState.car2.splice(idx, 1);
+        gameState.queueHighland.push(item);
+      }
+      renderAll();
+    }
+
+    function clearAllCars() {
+      if (gameState.isRunning || gameState.gameOver) return;
+      SoundFX.playClick();
+      gameState.queueDowntown.push(...gameState.car1);
+      gameState.queueHighland.push(...gameState.car2);
+      gameState.car1 = [];
+      gameState.car2 = [];
+      renderAll();
+    }
+
+    function autoLoadSmart() {
+      if (gameState.isRunning || gameState.gameOver) return;
+      clearAllCars();
+      // Load passengers into Uphill Car 1
+      const downSorted = [...gameState.queueDowntown].sort((a, b) => a.weight - b.weight);
+      for (const item of downSorted) {
+        const st = getCarStats(gameState.car1);
+        if (st.slots + item.slots <= 12 && item.type === 'passenger') {
+          boardItem('downtown', item.uid);
+        }
+      }
+      // Match weight with Downhill Car 2
+      const targetWt = getCarStats(gameState.car1).weight;
+      const highSorted = [...gameState.queueHighland].sort((a, b) => b.weight - a.weight);
+      for (const item of highSorted) {
+        const st = getCarStats(gameState.car2);
+        if (st.slots + item.slots <= 12 && st.weight + item.weight <= Math.max(2600, targetWt + 1400)) {
+          boardItem('highland', item.uid);
+        }
+      }
+      showToast("Counterbalance manifests calculated!");
+    }
+
+    // --- PHYSICS CALCULATIONS (COUNTERBALANCE, COAL, CABLE STRAIN) ---
+    function calculateRunPhysics() {
+      const c1 = getCarStats(gameState.car1);
+      const c2 = getCarStats(gameState.car2);
+      const weather = WEATHER_TYPES[gameState.weatherIndex];
+
+      // Weight delta: positive means Uphill is heavier (harder on steam engine & cable)
+      // Negative means Downhill is heavier (gravity assists!)
+      const netUphillLoad = c1.weight - c2.weight;
+      const absImbalance = Math.abs(netUphillLoad);
+
+      const throttleMult =
+        gameState.throttle === 'steady' ? { speed: 1.0, coal: 1.0, strain: 1.0, tip: 1.0 } :
+        gameState.throttle === 'brisk' ? { speed: 1.55, coal: 1.35, strain: 1.55, tip: 1.2 } :
+        { speed: 2.1, coal: 1.85, strain: 2.5, tip: 1.35 };
+
+      // Base coal burn + uphill penalty (if downhill is heavier, saves coal!)
+      let coalBurn = 0.75 * throttleMult.coal * weather.coalMod;
+      if (netUphillLoad > 0) {
+        coalBurn += (netUphillLoad / 1800) * 0.65 * throttleMult.coal;
+      } else {
+        // Gravity assist saves up to 0.35 tons
+        coalBurn = Math.max(0.35, coalBurn - Math.min(0.35, Math.abs(netUphillLoad) / 4000));
+      }
+      coalBurn = Number(coalBurn.toFixed(2));
+
+      // Cable strain %
+      let cableWear = (2.5 + (absImbalance / 950) * 3.2) * throttleMult.strain * weather.strainMod;
+      if (c1.weight === 0 && c2.weight === 0) cableWear = 1.5;
+      cableWear = Math.max(1, Math.round(cableWear));
+
+      // Revenue
+      const grossFare = (c1.fare + c2.fare) * throttleMult.tip;
+
+      return {
+        c1,
+        c2,
+        netUphillLoad,
+        absImbalance,
+        coalBurn,
+        cableWear,
+        grossFare: Number(grossFare.toFixed(2)),
+        throttleMult,
+        weather
+      };
+    }
+
+    function selectThrottle(mode) {
+      if (gameState.isRunning) return;
+      SoundFX.playClick();
+      gameState.throttle = mode;
+      renderAll();
+    }
+
+    // --- CHARACTER DEATHS & OREGON TRAIL MEMORIALS ---
+    function pickRandomPassenger(state) {
+      const all = [...state.car1, ...state.car2].filter(i => i.type === 'passenger');
+      if (all.length === 0) return null;
+      return all[Math.floor(Math.random() * all.length)];
+    }
+
+    function killCharacter(state, person, cause) {
+      // Remove from whichever car they were in
+      state.car1 = state.car1.filter(i => i.uid !== person.uid);
+      state.car2 = state.car2.filter(i => i.uid !== person.uid);
+
+      const record = {
+        name: person.name,
+        role: person.role,
+        day: state.day,
+        date: DATES_1905[(state.day - 1) % DATES_1905.length],
+        cause: cause
+      };
+      state.casualties.push(record);
+      state.todaysCasualties.push(record);
+      state.reputation = Math.max(0, state.reputation - 14);
+      addLog(`🪦 TRAGEDY: ${person.name} perished! "${cause}" (-14% Standing)`);
+    }
+
+    function addLog(text) {
+      gameState.logs.unshift(text);
+      if (gameState.logs.length > 25) gameState.logs.pop();
+    }
+
+    // --- ACTIVE INCLINE RUN ANIMATION & MID-SLOPE EVENT ---
+    let animFrameId = null;
+    let eventTriggeredThisRun = false;
+
+    function startInclineRun() {
+      if (gameState.isRunning || gameState.gameOver) return;
+
+      const phys = calculateRunPhysics();
+
+      if (phys.c1.slots === 0 && phys.c2.slots === 0) {
+        showToast("Load at least one passenger or freight crate before dispatching!");
+        return;
       }
 
-      document.getElementById("btnContinueRun").addEventListener("click", () => {
-        document.getElementById("outcomeModal").classList.add("hidden");
-        state.pausedForModal = false;
-        state.moving = true;
-        Sound.brassBell();
-        updateUI();
-      });
-
-      // --- TRIP ARRIVAL & END-OF-DAY LEDGER ---
-      function completeTrip() {
-        state.moving = false;
-        if (state.dir === 1) {
-          state.carA.pos = 1;
-          state.carB.pos = 0;
-        } else {
-          state.carA.pos = 0;
-          state.carB.pos = 1;
-        }
-
-        const proj = getRunProjection();
-        const paxMoved = state.carA.pax + state.carB.pax;
-        const cratePays = [...state.carA.crates, ...state.carB.crates];
-        const crateCount = cratePays.length;
-
-        const paxRevenue = paxMoved * 1.5;
-        const crateRevenue = cratePays.reduce((a, b) => a + b, 0);
-        const balanceBonus = proj.balanced && paxMoved + crateCount > 0 ? 4.0 : 0;
-        const totalRevenue = paxRevenue + crateRevenue + balanceBonus;
-
-        state.cash += totalRevenue;
-        state.dayEarnings += totalRevenue;
-        state.coal = Math.max(0, state.coal - proj.coalBurn);
-        state.cable = Math.max(0, state.cable - proj.cableWear);
-
-        // Reputation reward for brisk or balanced service
-        if (paxMoved + crateCount > 0) {
-          const repGain = (state.pace === "brisk" ? 2 : 1) + (proj.balanced ? 1 : 0);
-          state.rep = Math.min(100, state.rep + repGain);
-        }
-
-        state.trips++;
-        state.dayTrips++;
-        state.totalPax += paxMoved;
-        state.totalTons = Number((state.totalTons + crateCount * 1.2).toFixed(1));
-
-        // Unload cars
-        state.carA.pax = 0;
-        state.carA.crates = [];
-        state.carB.pax = 0;
-        state.carB.crates = [];
-
-        Sound.brassBell();
-        if (totalRevenue > 0) Sound.coin();
-
-        const bonusNote = balanceBonus > 0 ? ` (includes +$${balanceBonus.toFixed(2)} Counterweight Bonus)` : "";
-        setTicker(
-          `Arrived! Collected $${totalRevenue.toFixed(2)}${bonusNote} • Burned ${proj.coalBurn}% Coal & ${proj.cableWear}% Cable Wear.`
+      if (gameState.coal < phys.coalBurn) {
+        triggerGameOver(
+          "OUT OF STEAM ON THE BLUFF",
+          "The Powerhouse Boiler Went Cold",
+          `With only ${gameState.coal.toFixed(1)} tons of coal remaining, the steam hoist wheezed to a halt halfway up Seventh Avenue West. Passengers had to be rescued by Duluth Fire Department ladders in the freezing Superior wind.`
         );
-        canvasPopups.push({
-          text: totalRevenue > 0 ? `+$${totalRevenue.toFixed(2)} Fares Collected` : "Empty Run Completed",
-          color: totalRevenue > 0 ? "#8ce99a" : "#ffd43b",
-          y: 0.36,
-          life: 2.5
-        });
-
-        // Advance clock 1.5 hours per run
-        state.hour += 1.5;
-
-        // Refill waiting queues based on Civic Reputation
-        const repBonus = state.rep >= 75 ? 2 : state.rep >= 45 ? 1 : 0;
-        state.topQueue.pax = Math.min(9, state.topQueue.pax + 2 + repBonus + Math.floor(Math.random() * 2));
-        state.botQueue.pax = Math.min(9, state.botQueue.pax + 2 + repBonus + Math.floor(Math.random() * 2));
-        if (state.topQueue.crates.length < 3) {
-          state.topQueue.crates.push(CRATE_TYPES[Math.floor(Math.random() * CRATE_TYPES.length)].pay);
-        }
-        if (state.botQueue.crates.length < 3) {
-          state.botQueue.crates.push(CRATE_TYPES[Math.floor(Math.random() * CRATE_TYPES.length)].pay);
-        }
-
-        // Shift weather occasionally
-        if (Math.random() < 0.45) {
-          state.weatherIdx = (state.weatherIdx + 1) % WEATHERS.length;
-        }
-
-        saveGame();
-        updateUI();
-
-        // Check End of Shift (6:00 PM / 18:00)
-        if (state.hour >= 18.0) {
-          openDayEndLedger();
-        }
+        return;
       }
 
-      function openDayEndLedger() {
-        state.pausedForModal = true;
-        const wages = 18.0;
-        const civicSubsidy = state.rep >= 80 ? 10.0 : 0.0;
-        const netDay = state.dayEarnings + civicSubsidy - state.dayExpenses - wages;
-        state.cash = Math.max(0, state.cash + civicSubsidy - wages);
-        saveGame();
+      SoundFX.playBell();
+      setTimeout(() => SoundFX.playSteamWhistle(), 320);
 
-        document.getElementById("dayEndTitle").textContent = `End of Day ${state.day} Ledger`;
-        document.getElementById("dayLedgerTable").innerHTML = `
-          <tr><td>Runs Completed Today</td><td>${state.dayTrips} Runs</td></tr>
-          <tr><td>Passenger &amp; Freight Receipts</td><td style="color:#234433;">+$${state.dayEarnings.toFixed(2)}</td></tr>
-          <tr><td>Civic Excellence Subsidy (${state.rep}% Rep)</td><td style="color:#234433;">+$${civicSubsidy.toFixed(2)}</td></tr>
-          <tr><td>Sand &amp; Operating Expenses</td><td style="color:#7a2323;">-$${state.dayExpenses.toFixed(2)}</td></tr>
-          <tr><td>Gripman, Brakeman &amp; Stoker Wages</td><td style="color:#7a2323;">-$${wages.toFixed(2)}</td></tr>
-          <tr><td><strong>Net Shift Balance</strong></td><td><strong>${netDay >= 0 ? "+" : "-"}$${Math.abs(netDay).toFixed(2)}</strong></td></tr>
-          <tr><td><strong>Treasury Cash on Hand</strong></td><td><strong>$${state.cash.toFixed(2)}</strong></td></tr>
-        `;
+      gameState.isRunning = true;
+      gameState.runProgress = 0;
+      eventTriggeredThisRun = false;
 
-        document.getElementById("btnDayCoal").disabled = state.cash < 14 || state.coal >= 100;
-        document.getElementById("btnDayCable").disabled = state.cash < 16 || state.cable >= 100;
-        document.getElementById("dayEndModal").classList.remove("hidden");
-        updateUI();
-      }
+      document.getElementById('run-progress-overlay').classList.remove('hidden');
+      document.getElementById('canvas-status-text').textContent =
+        `Cars in motion (${gameState.throttle.toUpperCase()} throttle) — Hauling ${phys.c1.slots + phys.c2.slots} slots...`;
 
-      // --- DEPOT QUICK SERVICE & DAY-END SHOP ---
-      document.getElementById("btnQuickCoal").addEventListener("click", () => {
-        if (state.cash < 8 || state.coal >= 100) return;
-        state.cash -= 8;
-        state.dayExpenses += 8;
-        state.coal = Math.min(100, state.coal + 25);
-        Sound.coin();
-        setTicker("Stokers loaded fresh Youghiogheny steam coal (+25% Coal Reserve).");
-        saveGame();
-        updateUI();
-      });
+      renderAll();
 
-      document.getElementById("btnQuickRepair").addEventListener("click", () => {
-        if (state.cash < 10 || state.cable >= 100) return;
-        state.cash -= 10;
-        state.dayExpenses += 10;
-        state.cable = Math.min(100, state.cable + 25);
-        Sound.coin();
-        setTicker("Machinists greased sheaves and tightened brake shoes (+25% Cable & Brakes).");
-        saveGame();
-        updateUI();
-      });
+      let lastTime = performance.now();
+      const baseDurationMs =
+        gameState.throttle === 'reckless' ? 2800 :
+        gameState.throttle === 'brisk' ? 3800 : 4800;
 
-      document.getElementById("btnDayCoal").addEventListener("click", () => {
-        if (state.cash < 14 || state.coal >= 100) return;
-        state.cash -= 14;
-        state.coal = 100;
-        Sound.coin();
-        openDayEndLedger();
-      });
+      function step(now) {
+        if (!gameState.isRunning || gameState.gameOver) return;
+        const dt = now - lastTime;
+        lastTime = now;
 
-      document.getElementById("btnDayCable").addEventListener("click", () => {
-        if (state.cash < 16 || state.cable >= 100) return;
-        state.cash -= 16;
-        state.cable = 100;
-        Sound.coin();
-        openDayEndLedger();
-      });
+        gameState.runProgress += dt / baseDurationMs;
 
-      document.getElementById("btnNextDay").addEventListener("click", () => {
-        document.getElementById("dayEndModal").classList.add("hidden");
-        state.day++;
-        state.hour = 8;
-        state.dayEarnings = 0;
-        state.dayExpenses = 0;
-        state.dayTrips = 0;
-        state.pausedForModal = false;
-        // Bailout loan if treasury hit $0 so player is never soft-locked
-        if (state.cash < 10) {
-          state.cash += 35;
-          setTicker(`Day ${state.day} begins! City Council advanced $35.00 emergency operating credit.`);
-        } else {
-          setTicker(`Day ${state.day} morning shift begins! Boilers are at full steam.`);
+        // Check catastrophic cable snap mid-run!
+        const predictedRemainingCable = gameState.cable - phys.cableWear * gameState.runProgress;
+        if (predictedRemainingCable <= 0 || (gameState.cable < 18 && gameState.throttle === 'reckless' && gameState.runProgress > 0.45)) {
+          gameState.isRunning = false;
+          document.getElementById('run-progress-overlay').classList.add('hidden');
+          SoundFX.playCableSnap();
+          handleCatastrophicCableSnap();
+          return;
         }
-        Sound.brassBell();
-        saveGame();
-        updateUI();
-      });
 
-      // --- SIMULATION TICK ---
-      function stepSim(dt) {
-        wavePhase += dt * 1.4;
-
-        if (state.moving && !state.pausedForModal) {
-          wheelAngle += dt * (state.pace === "brisk" ? 4.2 : 2.3) * state.dir;
-
-          // Trigger an Oregon Trail narrative event mid-hill on ~55% of runs
-          if (
-            !state.eventTriggeredThisRun &&
-            state.carA.pos > 0.36 &&
-            state.carA.pos < 0.64 &&
-            Math.random() < dt * 0.45
-          ) {
-            state.eventTriggeredThisRun = true;
-            openDecisionEvent();
+        // Trigger mid-slope Oregon Trail event around 48% progress
+        if (!eventTriggeredThisRun && gameState.runProgress >= 0.48) {
+          eventTriggeredThisRun = true;
+          // 70% chance of narrative event on each run
+          if (Math.random() < 0.72) {
+            gameState.isRunning = false;
+            openMidSlopeEvent(() => {
+              // Resume run after choice
+              if (!gameState.gameOver) {
+                gameState.isRunning = true;
+                lastTime = performance.now();
+                animFrameId = requestAnimationFrame(step);
+              }
+            });
             return;
           }
+        }
 
-          const baseRate = state.pace === "brisk" ? 0.115 : 0.072; // ~8.7s vs ~14s per run
-          state.carA.pos = Math.max(0, Math.min(1, state.carA.pos + baseRate * dt * state.dir));
-          state.carB.pos = 1 - state.carA.pos;
+        if (gameState.runProgress >= 1) {
+          gameState.runProgress = 1;
+          gameState.isRunning = false;
+          document.getElementById('run-progress-overlay').classList.add('hidden');
+          completeInclineRun(phys);
+          return;
+        }
 
-          chugTimer -= dt * (state.pace === "brisk" ? 1.5 : 1.0);
-          if (chugTimer <= 0) {
-            chugTimer = 0.85;
-            Sound.playTone(110, "triangle", 0.03, 0.02);
+        updateRunProgressUI();
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function updateRunProgressUI() {
+      const pct = Math.min(100, Math.round(gameState.runProgress * 100));
+      document.getElementById('run-progress-pct').textContent = pct + '%';
+      document.getElementById('run-progress-bar').style.width = pct + '%';
+    }
+
+    function openMidSlopeEvent(onComplete) {
+      const ev = MID_SLOPE_EVENTS[Math.floor(Math.random() * MID_SLOPE_EVENTS.length)];
+      const weather = WEATHER_TYPES[gameState.weatherIndex];
+
+      document.getElementById('event-icon').textContent = ev.icon;
+      document.getElementById('event-title').textContent = ev.title;
+      document.getElementById('event-desc').textContent = ev.desc;
+      document.getElementById('event-weather-tag').textContent = weather.name;
+
+      const choicesBox = document.getElementById('event-choices');
+      choicesBox.innerHTML = '';
+
+      ev.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = "btn-brass w-full text-left p-3 rounded-lg text-xs sm:text-sm cursor-pointer block";
+        btn.textContent = "▸ " + choice.label;
+        btn.onclick = () => {
+          SoundFX.playClick();
+          const result = choice.apply(gameState);
+          addLog(result.log);
+          document.getElementById('modal-event').classList.add('hidden');
+          renderAll();
+
+          if (gameState.cable <= 0) {
+            document.getElementById('run-progress-overlay').classList.add('hidden');
+            SoundFX.playCableSnap();
+            handleCatastrophicCableSnap();
+            return;
           }
-
-          if ((state.dir === 1 && state.carA.pos >= 1) || (state.dir === -1 && state.carA.pos <= 0)) {
-            completeTrip();
-          }
-        }
-
-        canvasPopups.forEach((p) => {
-          p.y -= dt * 0.05;
-          p.life -= dt;
-        });
-        canvasPopups = canvasPopups.filter((p) => p.life > 0);
-      }
-
-      // --- SCENIC 1905 DULUTH HILLSIDE & HARBOR CANVAS ---
-      const canvas = document.getElementById("inclineCanvas");
-      const ctx = canvas.getContext("2d");
-
-      function resizeCanvas() {
-        const frame = document.getElementById("canvasFrame");
-        const rect = frame.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      window.addEventListener("resize", resizeCanvas);
-
-      function initWeatherParticles() {
-        particles = [];
-        for (let i = 0; i < 80; i++) {
-          particles.push({
-            x: Math.random(),
-            y: Math.random(),
-            spd: 0.2 + Math.random() * 0.3,
-            size: 1.5 + Math.random() * 2
-          });
-        }
-      }
-
-      function renderScene(dt) {
-        const w = canvas.width / (window.devicePixelRatio || 1);
-        const h = canvas.height / (window.devicePixelRatio || 1);
-        ctx.clearRect(0, 0, w, h);
-
-        const weather = WEATHERS[state.weatherIdx];
-
-        // 1. Vintage Gilded Sky
-        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.74);
-        sky.addColorStop(0, "#1c364d");
-        sky.addColorStop(0.65, "#4b7494");
-        sky.addColorStop(1, "#c8b38a");
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, h);
-
-        // 2. Lake Superior & Duluth Harbor
-        const lakeY = h * 0.69;
-        const lake = ctx.createLinearGradient(0, lakeY, 0, h);
-        lake.addColorStop(0, "#1f4e73");
-        lake.addColorStop(1, "#0f273b");
-        ctx.fillStyle = lake;
-        ctx.fillRect(0, lakeY, w, h - lakeY);
-
-        // Animated ripples
-        ctx.fillStyle = "rgba(245, 238, 220, 0.16)";
-        for (let i = 0; i < 8; i++) {
-          const rx = w * (0.45 + i * 0.065) + Math.sin(wavePhase + i * 1.1) * 9;
-          const ry = lakeY + 10 + i * 11;
-          ctx.fillRect(rx, ry, 34, 1.8);
-        }
-
-        // 1905 Aerial Transfer Bridge & Great Lakes Steamship on Harbor
-        const bridgeX = w * 0.84;
-        ctx.strokeStyle = "rgba(212, 175, 97, 0.7)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bridgeX, lakeY - 28, 7, 28);
-        ctx.strokeRect(bridgeX + 44, lakeY - 28, 7, 28);
-        ctx.beginPath();
-        ctx.moveTo(bridgeX, lakeY - 28);
-        ctx.lineTo(bridgeX + 51, lakeY - 28);
-        ctx.stroke();
-
-        // Steamship silhouette
-        const shipX = w * 0.62 + Math.sin(wavePhase * 0.3) * 14;
-        ctx.fillStyle = "#1a1715";
-        ctx.fillRect(shipX, lakeY - 6, 34, 6);
-        ctx.fillStyle = "#7a2323";
-        ctx.fillRect(shipX + 10, lakeY - 12, 5, 6);
-
-        // 3. Steep Gabbro Bluff
-        const topX = w * 0.15;
-        const topY = h * 0.24;
-        const botX = w * 0.82;
-        const botY = h * 0.84;
-
-        ctx.beginPath();
-        ctx.moveTo(0, topY - 8);
-        ctx.lineTo(topX + 16, topY);
-        ctx.lineTo(botX, botY);
-        ctx.lineTo(w, botY + 12);
-        ctx.lineTo(w, h);
-        ctx.lineTo(0, h);
-        ctx.closePath();
-        ctx.fillStyle = weather.id === "snow" ? "#d8d2c5" : "#283d30";
-        ctx.fill();
-
-        // White Birch & Northern Pine silhouettes
-        [0.06, 0.24, 0.44, 0.63, 0.79].forEach((f, idx) => {
-          const tx = topX + (botX - topX) * f - 15;
-          const ty = topY + (botY - topY) * f + 22 + (idx % 2) * 9;
-          ctx.fillStyle = weather.id === "snow" ? "#ebe5d8" : "#18291f";
-          ctx.beginPath();
-          ctx.moveTo(tx, ty - 22);
-          ctx.lineTo(tx - 9, ty);
-          ctx.lineTo(tx + 9, ty);
-          ctx.closePath();
-          ctx.fill();
-          // Birch trunk
-          ctx.fillStyle = "#f5eedc";
-          ctx.fillRect(tx + 11, ty - 16, 2.5, 16);
-        });
-
-        // 4. Heavy Timber Trestle & Steel Rails
-        ctx.strokeStyle = weather.icy ? "#a5d8ff" : "#8c8275";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(topX, topY);
-        ctx.lineTo(botX, botY);
-        ctx.stroke();
-
-        // Trestle bents
-        ctx.strokeStyle = "rgba(30, 25, 21, 0.8)";
-        ctx.lineWidth = 2;
-        for (let i = 1; i <= 14; i++) {
-          const f = i / 15;
-          const rx = topX + (botX - topX) * f;
-          const ry = topY + (botY - topY) * f;
-          ctx.beginPath();
-          ctx.moveTo(rx, ry);
-          ctx.lineTo(rx, ry + 15);
-          ctx.stroke();
-        }
-
-        // Brass Haulage Cable
-        ctx.strokeStyle = "#d4af61";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(topX, topY - 4);
-        ctx.lineTo(botX, botY - 4);
-        ctx.stroke();
-
-        // 5. Highland Station (Top) & 7th Ave Powerhouse Depot (Bottom)
-        // Top Pavilion
-        ctx.fillStyle = "#6e3226";
-        ctx.fillRect(topX - 46, topY - 27, 48, 27);
-        ctx.fillStyle = "#b08d44";
-        ctx.beginPath();
-        ctx.moveTo(topX - 50, topY - 27);
-        ctx.lineTo(topX - 22, topY - 42);
-        ctx.lineTo(topX + 6, topY - 27);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#f5eedc";
-        ctx.font = "bold 11px Georgia, serif";
-        ctx.textAlign = "left";
-        ctx.fillText("HIGHLAND PAVILION", Math.max(8, topX - 48), topY - 47);
-        drawStationQueue(Math.max(10, topX - 48), topY + 14, state.topQueue.pax, state.topQueue.crates.length);
-
-        // Bottom Depot & Rotating Bull-Wheel
-        ctx.fillStyle = "#5c291e";
-        ctx.fillRect(botX - 4, botY - 30, 56, 30);
-        ctx.fillStyle = "#26201a";
-        ctx.fillRect(botX + 40, botY - 54, 8, 26); // Smokestack
-
-        // Rotating Brass Cable Sheave Wheel on Powerhouse
-        ctx.save();
-        ctx.translate(botX + 14, botY - 15);
-        ctx.rotate(wheelAngle);
-        ctx.strokeStyle = "#d4af61";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 9, 0, Math.PI * 2);
-        ctx.moveTo(-9, 0);
-        ctx.lineTo(9, 0);
-        ctx.moveTo(0, -9);
-        ctx.lineTo(0, 9);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = "#f5eedc";
-        ctx.font = "bold 11px Georgia, serif";
-        ctx.textAlign = "right";
-        ctx.fillText("7TH AVE DEPOT", Math.min(w - 8, botX + 54), botY - 58);
-        drawStationQueue(Math.min(w - 115, botX - 45), botY + 14, state.botQueue.pax, state.botQueue.crates.length);
-
-        // 6. Ornate Red-and-Gold Pavilion Funicular Cars
-        function drawPavilionCar(car, name, roofColor, laneDir) {
-          const t = 1 - car.pos; // 0 = Top, 1 = Bottom
-          const cx = topX + (botX - topX) * t;
-          const cy = topY + (botY - topY) * t;
-          const passingLoop = Math.sin(car.pos * Math.PI) * laneDir * 11;
-
-          ctx.save();
-          ctx.translate(cx, cy + passingLoop - 10);
-
-          // Leveler undercarriage
-          ctx.fillStyle = "#1e1915";
-          ctx.beginPath();
-          ctx.moveTo(-18, 10);
-          ctx.lineTo(18, 10);
-          ctx.lineTo(18, 1);
-          ctx.closePath();
-          ctx.fill();
-
-          // Red & Gold Body
-          ctx.fillStyle = "#7a2323";
-          ctx.strokeStyle = "#d4af61";
-          ctx.lineWidth = 1.8;
-          ctx.fillRect(-19, -14, 38, 16);
-          ctx.strokeRect(-19, -14, 38, 16);
-
-          // Clerestory Roof
-          ctx.fillStyle = roofColor;
-          ctx.fillRect(-21, -17, 42, 3.5);
-
-          // Arched Brass Windows
-          ctx.fillStyle = "#ffe8a3";
-          ctx.fillRect(-14, -10, 6, 7);
-          ctx.fillRect(-3, -10, 6, 7);
-          ctx.fillRect(8, -10, 6, 7);
-
-          // Nameplate
-          ctx.fillStyle = "#f5eedc";
-          ctx.font = "bold 9.5px Georgia, serif";
-          ctx.textAlign = "center";
-          ctx.fillText(name, 0, -21);
-
-          ctx.restore();
-        }
-
-        drawPavilionCar(state.carA, "CAR I", "#2b2118", -1);
-        drawPavilionCar(state.carB, "CAR II", "#3b2c20", 1);
-
-        // 7. Weather Effects
-        if (weather.precip !== "none") {
-          ctx.fillStyle = weather.precip === "snow" ? "rgba(245, 238, 220, 0.85)" : "rgba(186, 224, 255, 0.65)";
-          particles.forEach((p) => {
-            p.y += p.spd * dt * (weather.precip === "rain" ? 2.4 : 0.7);
-            p.x -= p.spd * dt * 0.22;
-            if (p.y > 1) p.y = 0;
-            if (p.x < 0) p.x = 1;
-            ctx.beginPath();
-            if (weather.precip === "snow") {
-              ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              ctx.fillRect(p.x * w, p.y * h, 1.5, 8);
-            }
-          });
-        }
-
-        if (weather.fog > 0) {
-          ctx.fillStyle = `rgba(225, 220, 208, ${weather.fog * 0.48})`;
-          ctx.fillRect(0, 0, w, h);
-        }
-
-        // 8. Canvas Popups
-        canvasPopups.forEach((p) => {
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, p.life);
-          ctx.fillStyle = p.color;
-          ctx.font = "bold 16px Georgia, serif";
-          ctx.textAlign = "center";
-          ctx.shadowColor = "rgba(0,0,0,0.9)";
-          ctx.shadowBlur = 6;
-          ctx.fillText(p.text, w * 0.5, h * p.y);
-          ctx.restore();
-        });
-      }
-
-      function drawStationQueue(startX, startY, paxCount, crateCount) {
-        let x = startX;
-        for (let i = 0; i < Math.min(paxCount, 8); i++) {
-          ctx.fillStyle = "#f5eedc";
-          ctx.beginPath();
-          ctx.arc(x + 3, startY - 7, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillRect(x + 1, startY - 4, 4, 6);
-          x += 8;
-        }
-        x += 4;
-        for (let c = 0; c < Math.min(crateCount, 3); c++) {
-          ctx.fillStyle = "#d4af61";
-          ctx.strokeStyle = "#4a3512";
-          ctx.lineWidth = 1;
-          ctx.fillRect(x, startY - 6, 8, 8);
-          ctx.strokeRect(x, startY - 6, 8, 8);
-          x += 11;
-        }
-      }
-
-      // --- UI UPDATES ---
-      function setTicker(msg) {
-        document.getElementById("tickerText").textContent = msg;
-      }
-
-      function getRankTitle() {
-        if (state.bestCash >= 350 && state.rep >= 85) return "Master Incline Superintendent";
-        if (state.bestCash >= 220) return "Senior Division Dispatcher";
-        if (state.trips >= 5) return "Licensed Gripman & Chief";
-        return "Apprentice Superintendent";
-      }
-
-      function updateUI() {
-        // Shift Clock
-        const wholeHr = Math.floor(state.hour);
-        const mins = state.hour % 1 >= 0.5 ? "30" : "00";
-        const ampm = wholeHr >= 12 ? "PM" : "AM";
-        const dispHr = wholeHr > 12 ? wholeHr - 12 : wholeHr;
-        document.getElementById("hudShift").textContent = `Day ${state.day} • ${String(dispHr).padStart(2, "0")}:${mins} ${ampm}`;
-
-        // 4 Brass Gauges
-        document.getElementById("valCash").textContent = `$${state.cash.toFixed(2)}`;
-        document.getElementById("valBest").textContent = `Best: $${state.bestCash.toFixed(2)}`;
-        document.getElementById("barCash").style.width = `${Math.min(100, (state.cash / 250) * 100)}%`;
-
-        document.getElementById("valCoal").textContent = `${state.coal}%`;
-        const barCoal = document.getElementById("barCoal");
-        barCoal.style.width = `${state.coal}%`;
-        barCoal.style.background = state.coal <= 25 ? "#7a2323" : "#234433";
-        document.getElementById("btnQuickCoal").disabled = state.cash < 8 || state.coal >= 100 || state.moving;
-
-        document.getElementById("valCable").textContent = `${state.cable}%`;
-        const barCable = document.getElementById("barCable");
-        barCable.style.width = `${state.cable}%`;
-        barCable.style.background = state.cable <= 30 ? "#7a2323" : "#234433";
-        document.getElementById("btnQuickRepair").disabled = state.cash < 10 || state.cable >= 100 || state.moving;
-
-        document.getElementById("valRep").textContent = `${state.rep}%`;
-        document.getElementById("barRep").style.width = `${state.rep}%`;
-        document.getElementById("repRankLabel").textContent = getRankTitle();
-        document.getElementById("valTrips").textContent = `Trips: ${state.trips}`;
-        document.getElementById("haulStats").textContent = `Hauled: ${state.totalPax} Pax • ${state.totalTons.toFixed(1)} Tons`;
-
-        // Weather Plaque
-        document.getElementById("weatherPlaque").textContent = WEATHERS[state.weatherIdx].label;
-
-        // Station Cards
-        const { topCar, botCar } = getDockedCars();
-        const topSlots = getSlots(topCar);
-        const botSlots = getSlots(botCar);
-
-        const nextTopCratePay = state.topQueue.crates.length > 0 ? state.topQueue.crates[0] : 11;
-        document.getElementById("topQueueTag").textContent = `Waiting: ${state.topQueue.pax} Pax, ${state.topQueue.crates.length} Crates`;
-        document.getElementById("topQueueDetail").textContent = `${state.topQueue.pax} Commuters • ${state.topQueue.crates.length} Crates ($${nextTopCratePay}/ea)`;
-        document.getElementById("topCarDetail").textContent = `${topCar.pax} Pax, ${topCar.crates.length} Crates (${getWeightLbs(topCar).toLocaleString()} lbs)`;
-        document.getElementById("topSlotLbl").textContent = `${topSlots} / 12 Slots`;
-        document.getElementById("topSlotFill").style.width = `${(topSlots / 12) * 100}%`;
-        document.getElementById("btnTopCrate").innerHTML = `+ Freight ($${nextTopCratePay}.00)<small>3 Slots • 2,400 lbs</small>`;
-
-        const nextBotCratePay = state.botQueue.crates.length > 0 ? state.botQueue.crates[0] : 12;
-        document.getElementById("botQueueTag").textContent = `Waiting: ${state.botQueue.pax} Pax, ${state.botQueue.crates.length} Crates`;
-        document.getElementById("botQueueDetail").textContent = `${state.botQueue.pax} Commuters • ${state.botQueue.crates.length} Crates ($${nextBotCratePay}/ea)`;
-        document.getElementById("botCarDetail").textContent = `${botCar.pax} Pax, ${botCar.crates.length} Crates (${getWeightLbs(botCar).toLocaleString()} lbs)`;
-        document.getElementById("botSlotLbl").textContent = `${botSlots} / 12 Slots`;
-        document.getElementById("botSlotFill").style.width = `${(botSlots / 12) * 100}%`;
-        document.getElementById("btnBotCrate").innerHTML = `+ Freight ($${nextBotCratePay}.00)<small>3 Slots • 2,400 lbs</small>`;
-
-        const lockLoad = state.moving || state.pausedForModal;
-        document.getElementById("btnTopPax").disabled = lockLoad || state.topQueue.pax <= 0 || topSlots + 1 > 12;
-        document.getElementById("btnTopCrate").disabled = lockLoad || state.topQueue.crates.length <= 0 || topSlots + 3 > 12;
-        document.getElementById("btnTopClear").disabled = lockLoad || topSlots === 0;
-
-        document.getElementById("btnBotPax").disabled = lockLoad || state.botQueue.pax <= 0 || botSlots + 1 > 12;
-        document.getElementById("btnBotCrate").disabled = lockLoad || state.botQueue.crates.length <= 0 || botSlots + 3 > 12;
-        document.getElementById("btnBotClear").disabled = lockLoad || botSlots === 0;
-
-        // Counterbalance Scale & Projections
-        const proj = getRunProjection();
-        document.getElementById("topLbsLbl").textContent = `Top Car: ${getWeightLbs(topCar).toLocaleString()} lbs`;
-        document.getElementById("botLbsLbl").textContent = `Bottom Car: ${getWeightLbs(botCar).toLocaleString()} lbs`;
-        document.getElementById("estCostTag").textContent = `Est. Coal: ${proj.coalBurn}% • Wear: ${proj.cableWear}%`;
-
-        // Needle position: negative diffLbs = top heavier (left), positive diffLbs = bottom heavier (right)
-        const needlePct = 50 + Math.max(-44, Math.min(44, (proj.diffLbs / 9600) * 44));
-        const needle = document.getElementById("scaleNeedle");
-        needle.style.left = `${needlePct}%`;
-
-        const scaleStatus = document.getElementById("scaleStatus");
-        if (proj.balanced) {
-          scaleStatus.textContent = "BALANCED — Counterweight Assists Climb!";
-          scaleStatus.style.color = "#8ce99a";
-          needle.style.background = "#8ce99a";
-        } else if (proj.diffLbs > 0) {
-          scaleStatus.textContent = "Bottom Heavy — Add Freight to Top Car to Save Coal";
-          scaleStatus.style.color = "#ffd43b";
-          needle.style.background = "#ffd43b";
-        } else {
-          scaleStatus.textContent = "Top Heavy — Add Freight/Pax to Bottom Car";
-          scaleStatus.style.color = "#ffd43b";
-          needle.style.background = "#ffd43b";
-        }
-
-        // Throttle Buttons
-        document.getElementById("btnPaceSteady").classList.toggle("selected", state.pace === "steady");
-        document.getElementById("btnPaceBrisk").classList.toggle("selected", state.pace === "brisk");
-
-        // Primary Dispatch Button
-        const btnDisp = document.getElementById("btnDispatch");
-        if (state.moving) {
-          btnDisp.textContent = "🛑 Apply Emergency Brakes";
-          btnDisp.classList.remove("btn-pine");
-          btnDisp.classList.add("btn-burgundy");
-        } else {
-          btnDisp.textContent = "🔔 Ring Dispatch Bell & Depart";
-          btnDisp.classList.remove("btn-burgundy");
-          btnDisp.classList.add("btn-pine");
-        }
-      }
-
-      // --- WIRE UP CONTROLS ---
-      document.getElementById("btnTopPax").addEventListener("click", () => boardItem("top", "pax"));
-      document.getElementById("btnTopCrate").addEventListener("click", () => boardItem("top", "crate"));
-      document.getElementById("btnTopClear").addEventListener("click", () => clearCar("top"));
-
-      document.getElementById("btnBotPax").addEventListener("click", () => boardItem("bot", "pax"));
-      document.getElementById("btnBotCrate").addEventListener("click", () => boardItem("bot", "crate"));
-      document.getElementById("btnBotClear").addEventListener("click", () => clearCar("bot"));
-
-      document.getElementById("btnPaceSteady").addEventListener("click", () => {
-        state.pace = "steady";
-        Sound.click();
-        updateUI();
+          onComplete();
+        };
+        choicesBox.appendChild(btn);
       });
 
-      document.getElementById("btnPaceBrisk").addEventListener("click", () => {
-        state.pace = "brisk";
-        Sound.click();
-        updateUI();
-      });
+      document.getElementById('modal-event').classList.remove('hidden');
+    }
 
-      document.getElementById("btnDispatch").addEventListener("click", handleDispatchClick);
+    function completeInclineRun(phys) {
+      // Apply coal, cable wear, and revenue
+      gameState.coal = Math.max(0, Number((gameState.coal - phys.coalBurn).toFixed(2)));
+      gameState.cable = Math.max(0, gameState.cable - phys.cableWear);
+      gameState.treasury = Number((gameState.treasury + phys.grossFare).toFixed(2));
+      gameState.todaysRevenue = Number((gameState.todaysRevenue + phys.grossFare).toFixed(2));
 
-      document.getElementById("btnMute").addEventListener("click", () => {
-        Sound.muted = !Sound.muted;
-        document.getElementById("btnMute").textContent = Sound.muted ? "🔇 Audio Muted" : "🔊 Bell & Steam";
-      });
+      const hauledCount = gameState.car1.length + gameState.car2.length;
+      gameState.totalHauled += hauledCount;
 
-      document.getElementById("btnRules").addEventListener("click", () => {
-        document.getElementById("rulesModal").classList.remove("hidden");
-      });
+      // Freezing weather check: if cold weather and coal drops below 1.5 tons, heater fails!
+      const weather = WEATHER_TYPES[gameState.weatherIndex];
+      if (weather.coldRisk && gameState.coal < 1.5) {
+        const victim = pickRandomPassenger(gameState);
+        if (victim) {
+          killCharacter(
+            gameState,
+            victim,
+            `Succumbed to Lake Superior Lake-Effect Hypothermia when you let boiler coal dip to ${gameState.coal.toFixed(1)} tons.`
+          );
+        }
+      }
 
-      document.getElementById("btnCloseRules").addEventListener("click", () => {
-        document.getElementById("rulesModal").classList.add("hidden");
-        state.seenRules = true;
-        Sound.init();
+      // Reputation gain for smooth balanced run
+      if (phys.absImbalance <= 1400 && gameState.throttle !== 'reckless') {
+        gameState.reputation = Math.min(100, gameState.reputation + 2);
+      }
+
+      SoundFX.playCash();
+      addLog(
+        `Run ${gameState.runOfDay} complete! Earned $${phys.grossFare.toFixed(2)} | Burned ${phys.coalBurn}t coal | Cable -${phys.cableWear}%.`
+      );
+
+      // Clear cars after safe arrival
+      gameState.car1 = [];
+      gameState.car2 = [];
+
+      // Check immediate loss conditions
+      if (gameState.cable <= 0) {
+        SoundFX.playCableSnap();
+        handleCatastrophicCableSnap();
+        return;
+      }
+      if (gameState.reputation <= 0) {
+        triggerGameOver(
+          "CHARTER REVOKED BY CITY COUNCIL",
+          "Civic Standing Hit Zero Percent",
+          "Alderman Higgins and an angry mob of Zenith City citizens marched up Seventh Avenue and padlocked your powerhouse doors after repeated safety scandals."
+        );
+        return;
+      }
+
+      // Advance Run or Open Evening Ledger
+      if (gameState.runOfDay < 3) {
+        gameState.runOfDay += 1;
+        generateStationQueues();
+        document.getElementById('canvas-status-text').textContent =
+          `Run ${gameState.runOfDay} of 3 ready. New passengers & freight waiting at depots.`;
         saveGame();
+        renderAll();
+      } else {
+        openEveningLedger();
+      }
+    }
+
+    function handleCatastrophicCableSnap() {
+      // Kill up to 2 aboard passengers for dark Oregon Trail comedy
+      const aboard = [...gameState.car1, ...gameState.car2].filter(i => i.type === 'passenger');
+      aboard.slice(0, 2).forEach((p) => {
+        gameState.casualties.push({
+          name: p.name,
+          role: p.role,
+          day: gameState.day,
+          date: DATES_1905[(gameState.day - 1) % DATES_1905.length],
+          cause: "Experienced acute gravity during The Great 7th Avenue Cable Snap."
+        });
       });
 
-      document.getElementById("btnNewCareer").addEventListener("click", () => {
-        localStorage.removeItem(SAVE_KEY);
-        state = JSON.parse(JSON.stringify(defaultState));
-        state.seenRules = true;
-        document.getElementById("rulesModal").classList.add("hidden");
-        setTicker("New 1905 career started! Load the pavilion cars and balance the scale.");
-        updateUI();
-        showToast("New career initialized!");
-      });
+      triggerGameOver(
+        "THE GREAT 7TH AVENUE RUNAWAY",
+        "Haulage Cable Snapped Mid-Slope!",
+        "With a metallic twang heard across the harbor in Superior, Wisconsin, your neglected 1.5-inch Roebling cable parted! Both pavilion cars rocketed downhill at 48 mph, flattened a parked Fitger's beer wagon on Superior Street, and catapulted three crates of Mesabi iron ore through the roof of the Spalding Hotel."
+      );
+    }
 
-      // --- TELEGRAPH DISPATCH SOCIAL SHARE ---
-      function buildTelegraphClipping() {
-        return [
-          `========================================`,
-          `  WESTERN UNION TELEGRAPH • DULUTH, MN  `,
-          `      DULUTH INCLINE RAILWAY (1905)     `,
-          `========================================`,
-          `Rank: ${getRankTitle()}`,
-          `Shift Day: ${state.day} | Runs Completed: ${state.trips}`,
-          `Treasury: $${state.cash.toFixed(2)} (Record: $${state.bestCash.toFixed(2)})`,
-          `Civic Reputation: ${state.rep}%`,
-          `Traffic Hauled: ${state.totalPax} Passengers & ${state.totalTons.toFixed(1)} Tons`,
-          `----------------------------------------`,
-          `Command the historic hillside funicular!`
-        ].join("\n");
+    // --- EVENING LEDGER & NEWSPAPER ---
+    function openEveningLedger() {
+      const dateStr = DATES_1905[(gameState.day - 1) % DATES_1905.length];
+      document.getElementById('evening-title').textContent = `Evening Dispatch Ledger — Day ${gameState.day}`;
+      document.getElementById('newspaper-date').textContent = `DULUTH, MINN., ${dateStr.toUpperCase()}`;
+
+      // Generate Newspaper Headline & Story
+      let headline = "SEVENTH AVENUE INCLINE HUMS LIKE CLOCKWORK";
+      let body = `The Seventh Avenue West Pavilion Railway hauled Zenith City commuters and Highland freight smoothly today, earning $${gameState.todaysRevenue.toFixed(2)} in fares while spectators admired the newly opened Aerial Transfer Bridge.`;
+
+      if (gameState.todaysCasualties.length > 0) {
+        const firstDead = gameState.todaysCasualties[0];
+        headline = `TRAGEDY ON THE BLUFF: ${firstDead.name.toUpperCase()} PERISHES!`;
+        body = `Citizens are demanding answers at City Hall tonight after ${firstDead.name} (${firstDead.role}) met an untimely demise aboard the Seventh Avenue Incline. "${firstDead.cause}" reports the County Coroner. Management insists the haulage cable is 'mostly intact.'`;
+      } else if (gameState.cable < 35) {
+        headline = "PASSENGERS REPORT ALARMING CABLE TWANGS ON 7TH AVE";
+        body = `Riders aboard today's incline cars claimed the haulage wire sounded 'like a banjo string in a hurricane.' City engineers urge immediate pine-tar lubrication before disaster strikes.`;
+      } else if (gameState.todaysRevenue >= 45) {
+        headline = "RECORD FREIGHT PROFITS FOR ZENITH CITY INCLINE";
+        body = `Canny counterweight balancing of Fitger's beer kegs and Mesabi ore crates yielded a banner $${gameState.todaysRevenue.toFixed(2)} haul today, delighting stockholders.`;
       }
 
-      document.getElementById("btnShare").addEventListener("click", () => {
-        saveGame();
-        document.getElementById("shareClipping").textContent = buildTelegraphClipping();
-        document.getElementById("shareModal").classList.remove("hidden");
-      });
+      document.getElementById('newspaper-headline').textContent = headline;
+      document.getElementById('newspaper-body').textContent = body;
 
-      document.getElementById("btnCloseShare").addEventListener("click", () => {
-        document.getElementById("shareModal").classList.add("hidden");
-      });
+      const casBox = document.getElementById('newspaper-casualty-box');
+      if (gameState.todaysCasualties.length > 0) {
+        casBox.classList.remove('hidden');
+        casBox.innerHTML = gameState.todaysCasualties
+          .map(c => `🪦 <strong>${c.name}</strong> — ${c.cause}`)
+          .join('<br>');
+      } else {
+        casBox.classList.add('hidden');
+      }
 
-      document.getElementById("btnCopyShare").addEventListener("click", () => {
-        const text = buildTelegraphClipping();
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("Telegraph dispatch copied to clipboard!");
-        } catch (e) {
-          showToast("Select the clipping above to copy!");
-        }
-        document.body.removeChild(ta);
-      });
+      // Tomorrow's weather & fluctuating coal price
+      const nextWeatherIdx = Math.min(
+        WEATHER_TYPES.length - 1,
+        Math.floor(Math.random() * WEATHER_TYPES.length)
+      );
+      gameState.nextWeatherIndex = nextWeatherIdx;
+      gameState.coalPrice = Number((3.25 + nextWeatherIdx * 0.65 + (Math.random() * 0.5)).toFixed(2));
 
-      document.getElementById("btnNativeShare").addEventListener("click", async () => {
-        const text = buildTelegraphClipping();
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: "Duluth Incline Railway Dispatch", text });
-          } catch (e) {}
+      document.getElementById('newspaper-forecast').textContent = WEATHER_TYPES[nextWeatherIdx].name;
+      document.getElementById('newspaper-coal-price').textContent = `$${gameState.coalPrice.toFixed(2)}/ton`;
+
+      updateEveningShopUI();
+      document.getElementById('modal-evening').classList.remove('hidden');
+      saveGame();
+    }
+
+    function updateEveningShopUI() {
+      document.getElementById('evening-treasury').textContent = `$${gameState.treasury.toFixed(2)}`;
+      document.getElementById('evening-wages').textContent = `-$${gameState.dailyWages.toFixed(2)}`;
+      document.getElementById('shop-coal-qty').textContent = gameState.coal.toFixed(1);
+      document.getElementById('shop-coal-price').textContent = gameState.coalPrice.toFixed(2);
+      document.getElementById('btn-coal2-cost').textContent = (gameState.coalPrice * 2).toFixed(2);
+      document.getElementById('btn-coal5-cost').textContent = (gameState.coalPrice * 5).toFixed(2);
+      document.getElementById('shop-cable-pct').textContent = gameState.cable;
+      document.getElementById('shop-rep-pct').textContent = gameState.reputation;
+    }
+
+    function buyCoal(tons) {
+      const cost = Number((gameState.coalPrice * tons).toFixed(2));
+      if (gameState.treasury < cost) {
+        showToast("Insufficient funds in the Company Treasury!");
+        return;
+      }
+      if (gameState.coal >= gameState.maxCoal) {
+        showToast("Coal bunkers are already full (20.0 Tons)!");
+        return;
+      }
+      SoundFX.playCash();
+      gameState.treasury = Number((gameState.treasury - cost).toFixed(2));
+      gameState.coal = Math.min(gameState.maxCoal, Number((gameState.coal + tons).toFixed(1)));
+      updateEveningShopUI();
+      renderAll();
+    }
+
+    function repairCable(amount, cost) {
+      if (gameState.treasury < cost) {
+        showToast("Insufficient funds for Roebling cable maintenance!");
+        return;
+      }
+      if (gameState.cable >= 100) {
+        showToast("The haulage cable is already in 100% mint condition!");
+        return;
+      }
+      SoundFX.playCash();
+      gameState.treasury = Number((gameState.treasury - cost).toFixed(2));
+      gameState.cable = Math.min(100, gameState.cable + amount);
+      updateEveningShopUI();
+      renderAll();
+    }
+
+    function boostReputation() {
+      if (gameState.treasury < 10) {
+        showToast("Need $10.00 to host a Fitger's reception!");
+        return;
+      }
+      SoundFX.playCash();
+      gameState.treasury = Number((gameState.treasury - 10).toFixed(2));
+      gameState.reputation = Math.min(100, gameState.reputation + 12);
+      updateEveningShopUI();
+      renderAll();
+    }
+
+    function advanceToNextDay() {
+      SoundFX.playBell();
+      gameState.treasury = Number((gameState.treasury - gameState.dailyWages).toFixed(2));
+
+      if (gameState.treasury < 0) {
+        document.getElementById('modal-evening').classList.add('hidden');
+        triggerGameOver(
+          "RECEIVERSHIP & BANKRUPTCY",
+          "Unable to Pay Gripman Barney & Crew Wages",
+          "When payday arrived at the Seventh Avenue Powerhouse, the brass cashbox came up empty. Gripman Barney and Conductor Gus confiscated the powerhouse whistle in lieu of wages, and the bank foreclosed on the incline."
+        );
+        return;
+      }
+
+      // Check 7-Day Week Victory
+      if (!gameState.endlessMode && gameState.day >= gameState.maxDays) {
+        document.getElementById('modal-evening').classList.add('hidden');
+        triggerGameOver(
+          "ZENITH CITY DISPATCH TRIUMPH!",
+          "7-Day 1905 Autumn-to-Winter Run Completed",
+          `Against Lake Superior gales, runaway beer kegs, and Chester Park bears, you kept the Seventh Avenue West Incline Railway operating for a full week! Mayor Truelsen has awarded you the Brass Key to Duluth.`,
+          true
+        );
+        return;
+      }
+
+      // Advance Day
+      gameState.day += 1;
+      gameState.runOfDay = 1;
+      gameState.todaysCasualties = [];
+      gameState.todaysRevenue = 0;
+      gameState.weatherIndex = gameState.nextWeatherIndex ?? 0;
+      generateStationQueues();
+
+      addLog(`=== DAY ${gameState.day} (${DATES_1905[(gameState.day - 1) % DATES_1905.length]}) — Weather: ${WEATHER_TYPES[gameState.weatherIndex].name} ===`);
+      document.getElementById('modal-evening').classList.add('hidden');
+      document.getElementById('canvas-status-text').textContent = `Day ${gameState.day} Morning Shift: Load cars at 7th Ave & Highland.`;
+
+      saveGame();
+      renderAll();
+    }
+
+    // --- GAME OVER / VICTORY ---
+    function triggerGameOver(title, subtitle, story, isVictory = false) {
+      gameState.gameOver = true;
+      gameState.isRunning = false;
+      saveGame();
+
+      const badge = document.getElementById('gameover-badge');
+      if (isVictory) {
+        badge.textContent = "🏆 HISTORIC DISPATCH VICTORY";
+        badge.className = "inline-block px-3 py-1 rounded text-xs font-typewriter uppercase tracking-widest bg-emerald-900 text-emerald-100 border border-emerald-400 mb-2";
+      } else {
+        badge.textContent = "💀 CATASTROPHIC DISPATCH FAILURE";
+        badge.className = "inline-block px-3 py-1 rounded text-xs font-typewriter uppercase tracking-widest bg-rose-900 text-rose-100 border border-rose-400 mb-2";
+      }
+
+      document.getElementById('gameover-title').textContent = title;
+      document.getElementById('gameover-subtitle').textContent = subtitle;
+      document.getElementById('gameover-story').textContent = story;
+
+      document.getElementById('end-stat-days').textContent = gameState.day;
+      document.getElementById('end-stat-cash').textContent = `$${gameState.treasury.toFixed(2)}`;
+      document.getElementById('end-stat-hauled').textContent = gameState.totalHauled;
+      document.getElementById('end-stat-dead').textContent = gameState.casualties.length;
+
+      const tombContainer = document.getElementById('gameover-tombstones');
+      if (gameState.casualties.length === 0) {
+        tombContainer.innerHTML = `<div class="col-span-2 text-xs italic text-amber-200/80 bg-black/30 p-3 rounded border border-amber-700/40">Zero fatalities! Forest Hill Cemetery received no customers from your railway.</div>`;
+      } else {
+        tombContainer.innerHTML = gameState.casualties.map(c => `
+          <div class="bg-stone-900/90 border border-stone-500 rounded p-2.5 text-xs">
+            <div class="font-display font-bold text-amber-200">🪦 Here Lies ${c.name}</div>
+            <div class="text-[11px] font-typewriter text-stone-400">${c.date} • ${c.role}</div>
+            <div class="text-stone-200 mt-1 italic">"${c.cause}"</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('modal-gameover').classList.remove('hidden');
+      renderAll();
+    }
+
+    function copyTelegraphSummary() {
+      const worstDeath = gameState.casualties.length > 0
+        ? `Notable Casualty: ${gameState.casualties[0].name} ("${gameState.casualties[0].cause}")`
+        : "Casualties: 0 (Miraculously!)";
+
+      const summary = [
+        "=== 1905 DULUTH INCLINE RAILWAY TELEGRAPH ===",
+        `Outcome: ${document.getElementById('gameover-title').textContent}`,
+        `Days Operated: ${gameState.day} | Treasury: $${gameState.treasury.toFixed(2)} | Souls & Crates Hauled: ${gameState.totalHauled}`,
+        worstDeath,
+        "Seventh Avenue West Pavilion Line • Zenith City, MN"
+      ].join("\n");
+
+      const ta = document.createElement("textarea");
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Telegraph dispatch copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- UI UTILITIES & MODALS ---
+    function toggleMute() {
+      const isMuted = SoundFX.toggleMute();
+      document.getElementById('btn-sound').textContent = isMuted ? "🔇 Brass Bell: OFF" : "🔊 Brass Bell: ON";
+    }
+
+    function toggleGameMode() {
+      gameState.endlessMode = !gameState.endlessMode;
+      document.getElementById('mode-label').textContent = gameState.endlessMode ? "Endless Shift" : "7-Day Week";
+      renderAll();
+      saveGame();
+    }
+
+    function openMemorialModal() {
+      const list = document.getElementById('memorial-modal-list');
+      if (gameState.casualties.length === 0) {
+        list.innerHTML = `<div class="text-xs text-stone-500 italic text-center py-6">No fatalities yet! Keep the cable greased and the boiler stoked.</div>`;
+      } else {
+        list.innerHTML = gameState.casualties.map(c => `
+          <div class="bg-stone-900/10 border border-stone-400 rounded p-2.5 text-xs">
+            <div class="font-display font-bold text-stone-900">🪦 Here Lies ${c.name}</div>
+            <div class="text-[11px] font-typewriter text-stone-600">${c.date} • ${c.role}</div>
+            <div class="text-stone-800 mt-1 italic">"${c.cause}"</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-memorials').classList.remove('hidden');
+    }
+
+    function closeMemorialModal() {
+      document.getElementById('modal-memorials').classList.add('hidden');
+    }
+
+    let confirmResetTimeout = null;
+    let pendingReset = false;
+    function confirmNewGame() {
+      if (!pendingReset) {
+        pendingReset = true;
+        showToast("Click 'New Dispatch' again within 4s to reset your 1905 ledger.");
+        confirmResetTimeout = setTimeout(() => { pendingReset = false; }, 4000);
+        return;
+      }
+      pendingReset = false;
+      clearTimeout(confirmResetTimeout);
+      resetGameImmediate();
+    }
+
+    function resetGameImmediate() {
+      localStorage.removeItem(SAVE_KEY);
+      document.getElementById('modal-gameover').classList.add('hidden');
+      document.getElementById('modal-evening').classList.add('hidden');
+      document.getElementById('modal-event').classList.add('hidden');
+      document.getElementById('run-progress-overlay').classList.add('hidden');
+      gameState = createInitialState();
+      generateStationQueues();
+      saveGame();
+      renderAll();
+      showToast("Fresh 1905 Dispatch Ledger opened at 7th Ave West!");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3200);
+    }
+
+    // --- RENDER ENTIRE UI ---
+    function renderAll() {
+      const weather = WEATHER_TYPES[gameState.weatherIndex];
+      const dateStr = DATES_1905[(gameState.day - 1) % DATES_1905.length];
+
+      // Header Badges
+      document.getElementById('header-date-badge').textContent =
+        gameState.endlessMode ? `Day ${gameState.day} (Endless) • ${dateStr}` : `Day ${gameState.day} of ${gameState.maxDays} • ${dateStr}`;
+      document.getElementById('header-weather-badge').textContent = `${weather.name} (${weather.temp})`;
+      document.getElementById('mode-label').textContent = gameState.endlessMode ? "Endless Shift" : "7-Day Week";
+      document.getElementById('casualty-count-badge').textContent = gameState.casualties.length;
+      document.getElementById('run-counter').textContent = gameState.runOfDay;
+
+      // 4 Brass Gauges
+      const treasEl = document.getElementById('gauge-treasury');
+      treasEl.textContent = `$${gameState.treasury.toFixed(2)}`;
+      treasEl.className = `font-display text-xl sm:text-2xl font-bold ${gameState.treasury < 15 ? 'text-rose-400' : 'text-emerald-300'}`;
+
+      document.getElementById('gauge-coal-text').textContent = `${gameState.coal.toFixed(1)} Tons`;
+      document.getElementById('gauge-coal-bar').style.width = `${Math.min(100, (gameState.coal / gameState.maxCoal) * 100)}%`;
+
+      document.getElementById('gauge-cable-text').textContent = `${gameState.cable}%`;
+      const cableBar = document.getElementById('gauge-cable-bar');
+      cableBar.style.width = `${gameState.cable}%`;
+      cableBar.className = `h-full transition-all duration-300 ${
+        gameState.cable < 30 ? 'bg-rose-500' : gameState.cable < 60 ? 'bg-amber-400' : 'bg-gradient-to-r from-emerald-500 to-sky-400'
+      }`;
+
+      const cableBox = document.getElementById('cable-gauge-box');
+      if (gameState.cable < 30) cableBox.classList.add('animate-rattle');
+      else cableBox.classList.remove('animate-rattle');
+
+      document.getElementById('gauge-rep-text').textContent = `${gameState.reputation}%`;
+      document.getElementById('gauge-rep-bar').style.width = `${gameState.reputation}%`;
+
+      // Render Waiting Queues
+      renderQueue('queue-downtown', gameState.queueDowntown, 'downtown');
+      renderQueue('queue-highland', gameState.queueHighland, 'highland');
+
+      // Render Cars
+      renderCar('car1-manifest', gameState.car1, 1);
+      renderCar('car2-manifest', gameState.car2, 2);
+
+      const c1 = getCarStats(gameState.car1);
+      const c2 = getCarStats(gameState.car2);
+      document.getElementById('car1-slots').textContent = c1.slots;
+      document.getElementById('car1-weight').textContent = c1.weight.toLocaleString();
+      document.getElementById('car1-fare').textContent = `$${c1.fare.toFixed(2)}`;
+
+      document.getElementById('car2-slots').textContent = c2.slots;
+      document.getElementById('car2-weight').textContent = c2.weight.toLocaleString();
+      document.getElementById('car2-fare').textContent = `$${c2.fare.toFixed(2)}`;
+
+      // Physics & Balance Meter
+      const phys = calculateRunPhysics();
+      document.getElementById('meter-up-wt').textContent = c1.weight.toLocaleString();
+      document.getElementById('meter-dn-wt').textContent = c2.weight.toLocaleString();
+
+      const totalWt = c1.weight + c2.weight;
+      const ratioPct = totalWt === 0 ? 50 : Math.min(95, Math.max(5, (c1.weight / totalWt) * 100));
+      document.getElementById('balance-needle').style.width = `${ratioPct}%`;
+
+      const adviceEl = document.getElementById('balance-advice');
+      if (totalWt === 0) {
+        adviceEl.textContent = "Load passengers & freight onto both cars to begin.";
+      } else if (phys.absImbalance <= 1000) {
+        adviceEl.textContent = "✓ Prime counterbalance! Gravity assists the steam engine.";
+      } else if (phys.netUphillLoad > 1000) {
+        adviceEl.textContent = "⚠️ Uphill car is heavy! Add downhill freight to save coal.";
+      } else {
+        adviceEl.textContent = "⚠️ Heavy downhill load! Watch brake & cable strain.";
+      }
+
+      document.getElementById('hud-balance').textContent = `${phys.netUphillLoad > 0 ? '+' : ''}${phys.netUphillLoad} lbs`;
+      document.getElementById('hud-strain').textContent = `${phys.cableWear >= 10 ? 'HIGH' : phys.cableWear >= 6 ? 'Moderate' : 'Low'} (-${phys.cableWear}%)`;
+      document.getElementById('hud-coal').textContent = `${phys.coalBurn} Tons`;
+
+      document.getElementById('est-revenue').textContent = `$${phys.grossFare.toFixed(2)}`;
+      document.getElementById('est-coal').textContent = `${phys.coalBurn} Tons`;
+      document.getElementById('est-wear').textContent = `-${phys.cableWear}%`;
+
+      // Throttle Buttons Highlight
+      ['steady', 'brisk', 'reckless'].forEach((m) => {
+        const btn = document.getElementById('throttle-' + m);
+        if (gameState.throttle === m) {
+          btn.classList.add('bg-amber-900/80', 'border-amber-400', 'ring-1', 'ring-amber-300');
+          btn.classList.remove('bg-stone-900/70', 'border-amber-800/50');
         } else {
-          document.getElementById("btnCopyShare").click();
+          btn.classList.remove('bg-amber-900/80', 'border-amber-400', 'ring-1', 'ring-amber-300');
+          btn.classList.add('bg-stone-900/70', 'border-amber-800/50');
         }
       });
 
-      function showToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg;
-        t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2500);
+      // Dispatch Button State
+      const dispatchBtn = document.getElementById('btn-dispatch');
+      dispatchBtn.disabled = gameState.isRunning || gameState.gameOver;
+
+      // Render Dispatch Log
+      const logBox = document.getElementById('dispatch-log');
+      logBox.innerHTML = gameState.logs.map(entry => `
+        <div class="border-b border-amber-900/15 pb-1 text-stone-800">${entry}</div>
+      `).join('');
+    }
+
+    function renderQueue(containerId, items, station) {
+      const el = document.getElementById(containerId);
+      if (items.length === 0) {
+        el.innerHTML = `<div class="text-xs italic text-stone-500 py-4 text-center">Platform cleared!</div>`;
+        return;
+      }
+      el.innerHTML = items.map(item => `
+        <div onclick="boardItem('${station}', '${item.uid}')"
+             class="manifest-item cursor-pointer bg-white/75 hover:bg-amber-100/90 border border-amber-900/30 rounded p-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg shrink-0">${item.icon}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-stone-900 truncate">${item.name}</div>
+              <div class="text-[10px] text-stone-600 truncate">${item.quirk}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0 font-typewriter text-[11px]">
+            <div class="font-bold text-emerald-900">$${item.fare.toFixed(2)}</div>
+            <div class="text-stone-600">${item.weight}lb • ${item.slots}sl</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCar(containerId, items, carNum) {
+      const el = document.getElementById(containerId);
+      if (items.length === 0) {
+        el.innerHTML = `<div class="text-xs italic text-stone-500 text-center py-6">Car ${carNum} is empty. Click platform items above to load.</div>`;
+        return;
+      }
+      el.innerHTML = items.map(item => `
+        <div onclick="unboardItem(${carNum}, '${item.uid}')"
+             title="Click to unload back to platform"
+             class="manifest-item cursor-pointer bg-amber-50/90 hover:bg-rose-50 border border-amber-900/30 rounded px-2 py-1.5 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-1.5 truncate">
+            <span>${item.icon}</span>
+            <span class="font-semibold text-stone-900 truncate">${item.name}</span>
+          </div>
+          <div class="font-typewriter text-[11px] text-stone-700 shrink-0 ml-2">
+            ${item.weight}lb (${item.slots}sl) <span class="text-rose-700 font-bold ml-1">✕</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIVE 1905 DULUTH HILLSIDE & AERIAL BRIDGE CANVAS RENDERER
+    // =========================================================================
+    const canvas = document.getElementById('incline-canvas');
+    const ctx2d = canvas.getContext('2d');
+    const smokePuffs = [];
+    let frameTick = 0;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawDuluthScene() {
+      frameTick += 1;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w === 0 || h === 0) {
+        requestAnimationFrame(drawDuluthScene);
+        return;
       }
 
-      // --- MAIN ANIMATION LOOP ---
-      function loop(ts) {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(0.1, (ts - lastTs) / 1000);
-        lastTs = ts;
+      const weather = gameState ? WEATHER_TYPES[gameState.weatherIndex] : WEATHER_TYPES[0];
 
-        stepSim(dt);
-        renderScene(dt);
-        requestAnimationFrame(loop);
+      // 1. Sky Gradient (1905 Autumn/Winter Duluth Lake Superior Atmosphere)
+      const skyGrad = ctx2d.createLinearGradient(0, 0, 0, h * 0.72);
+      if (weather.coldRisk) {
+        skyGrad.addColorStop(0, '#1e293b');
+        skyGrad.addColorStop(0.6, '#475569');
+        skyGrad.addColorStop(1, '#94a3b8');
+      } else {
+        skyGrad.addColorStop(0, '#172554');
+        skyGrad.addColorStop(0.55, '#3b5978');
+        skyGrad.addColorStop(1, '#d9a773');
       }
+      ctx2d.fillStyle = skyGrad;
+      ctx2d.fillRect(0, 0, w, h);
 
-      window.addEventListener("load", () => {
-        loadSave();
-        if (state.seenRules) {
-          document.getElementById("rulesModal").classList.add("hidden");
+      // 2. Lake Superior Harbor Water (Right & Bottom-Right)
+      const waterY = h * 0.64;
+      const waterGrad = ctx2d.createLinearGradient(0, waterY, 0, h);
+      waterGrad.addColorStop(0, '#1e3a5f');
+      waterGrad.addColorStop(1, '#0f172a');
+      ctx2d.fillStyle = waterGrad;
+      ctx2d.fillRect(0, waterY, w, h - waterY);
+
+      // Minnesota Point Sandbar & 1905 AERIAL TRANSFER BRIDGE in the harbor distance!
+      const bridgeX = w * 0.78;
+      const bridgeBaseY = waterY + 6;
+      ctx2d.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+      ctx2d.lineWidth = 2;
+      // Left & Right steel towers
+      ctx2d.strokeRect(bridgeX - 38, bridgeBaseY - 42, 8, 42);
+      ctx2d.strokeRect(bridgeX + 30, bridgeBaseY - 42, 8, 42);
+      // Top truss span
+      ctx2d.beginPath();
+      ctx2d.moveTo(bridgeX - 42, bridgeBaseY - 42);
+      ctx2d.lineTo(bridgeX + 42, bridgeBaseY - 42);
+      ctx2d.stroke();
+      // Animated Suspended Gondola Ferry!
+      const gondolaOffset = Math.sin(frameTick * 0.015) * 24;
+      ctx2d.strokeStyle = 'rgba(248, 250, 252, 0.6)';
+      ctx2d.lineWidth = 1;
+      ctx2d.beginPath();
+      ctx2d.moveTo(bridgeX + gondolaOffset, bridgeBaseY - 42);
+      ctx2d.lineTo(bridgeX + gondolaOffset, bridgeBaseY - 12);
+      ctx2d.stroke();
+      ctx2d.fillStyle = '#fbbf24';
+      ctx2d.fillRect(bridgeX + gondolaOffset - 5, bridgeBaseY - 12, 10, 5);
+
+      // Label for 1905 Aerial Transfer Bridge
+      ctx2d.fillStyle = 'rgba(254, 243, 199, 0.65)';
+      ctx2d.font = '10px "Special Elite", monospace';
+      ctx2d.fillText('1905 Aerial Transfer Bridge', bridgeX - 58, bridgeBaseY - 48);
+
+      // Ore Freighter silhouette on Lake Superior
+      const shipX = w * 0.56 + Math.sin(frameTick * 0.005) * 14;
+      ctx2d.fillStyle = '#1e293b';
+      ctx2d.fillRect(shipX, waterY + 10, 46, 6);
+      ctx2d.fillRect(shipX + 34, waterY + 4, 8, 6);
+
+      // 3. Steep Duluth Gabbro Bluff (Left high to Right low)
+      const topX = w * 0.12;
+      const topY = h * 0.20;
+      const botX = w * 0.68;
+      const botY = h * 0.86;
+
+      ctx2d.beginPath();
+      ctx2d.moveTo(0, topY - 12);
+      ctx2d.lineTo(topX + 18, topY);
+      ctx2d.lineTo(botX + 25, botY);
+      ctx2d.lineTo(w * 0.85, h);
+      ctx2d.lineTo(0, h);
+      ctx2d.closePath();
+
+      const hillGrad = ctx2d.createLinearGradient(0, topY, 0, h);
+      hillGrad.addColorStop(0, '#3f2e21');
+      hillGrad.addColorStop(0.5, '#2b2118');
+      hillGrad.addColorStop(1, '#1a140f');
+      ctx2d.fillStyle = hillGrad;
+      ctx2d.fill();
+
+      // Pine tree silhouettes along the Duluth hillside
+      ctx2d.fillStyle = '#162b1e';
+      for (let i = 0; i < 9; i++) {
+        const tx = w * 0.04 + i * (w * 0.055);
+        const ty = topY + (i * (botY - topY) * 0.08) + 12;
+        if (ty < h - 10) {
+          ctx2d.beginPath();
+          ctx2d.moveTo(tx, ty - 16);
+          ctx2d.lineTo(tx - 6, ty);
+          ctx2d.lineTo(tx + 6, ty);
+          ctx2d.closePath();
+          ctx2d.fill();
         }
-        initWeatherParticles();
-        resizeCanvas();
-        updateUI();
-        requestAnimationFrame(loop);
-      });
-    })();
+      }
+
+      // 4. Highland Powerhouse & Depot (Top Left)
+      ctx2d.fillStyle = '#7c2d12';
+      ctx2d.fillRect(topX - 34, topY - 26, 36, 26);
+      // Smokestack
+      ctx2d.fillStyle = '#292524';
+      ctx2d.fillRect(topX - 28, topY - 44, 7, 18);
+
+      // Spawn powerhouse smoke puffs
+      if (frameTick % 14 === 0) {
+        smokePuffs.push({
+          x: topX - 24,
+          y: topY - 46,
+          r: 4 + Math.random() * 3,
+          alpha: 0.75
+        });
+      }
+      for (let i = smokePuffs.length - 1; i >= 0; i--) {
+        const p = smokePuffs[i];
+        p.x += 0.55;
+        p.y -= 0.45;
+        p.r += 0.14;
+        p.alpha -= 0.012;
+        if (p.alpha <= 0) {
+          smokePuffs.splice(i, 1);
+          continue;
+        }
+        ctx2d.fillStyle = `rgba(226, 232, 240, ${p.alpha})`;
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+
+      // Downtown 7th Ave West Station House (Bottom)
+      ctx2d.fillStyle = '#78350f';
+      ctx2d.fillRect(botX - 8, botY - 22, 34, 22);
+
+      // 5. Elevated Steel Trestle & Rails
+      ctx2d.strokeStyle = '#92400e';
+      ctx2d.lineWidth = 2;
+      for (let s = 1; s < 10; s++) {
+        const t = s / 10;
+        const sx = topX + (botX - topX) * t;
+        const sy = topY + (botY - topY) * t;
+        ctx2d.beginPath();
+        ctx2d.moveTo(sx, sy);
+        ctx2d.lineTo(sx, sy + 14);
+        ctx2d.stroke();
+      }
+
+      // Main Track Line
+      ctx2d.strokeStyle = '#d6d3d1';
+      ctx2d.lineWidth = 3;
+      ctx2d.beginPath();
+      ctx2d.moveTo(topX, topY);
+      ctx2d.lineTo(botX, botY);
+      ctx2d.stroke();
+
+      // 6. Haulage Cable Line (Vibrates when cable integrity is low!)
+      const cableShake = gameState && gameState.cable < 35 ? Math.sin(frameTick * 0.9) * 2.5 : 0;
+      ctx2d.strokeStyle = gameState && gameState.cable < 30 ? '#f87171' : '#fbbf24';
+      ctx2d.lineWidth = 1.5;
+      ctx2d.beginPath();
+      ctx2d.moveTo(topX, topY - 4);
+      ctx2d.quadraticCurveTo(
+        (topX + botX) * 0.5,
+        (topY + botY) * 0.5 - 4 + cableShake,
+        botX,
+        botY - 4
+      );
+      ctx2d.stroke();
+
+      // 7. THE TWO COUNTERBALANCED PAVILION CARS
+      const prog = gameState ? gameState.runProgress : 0;
+      // Car 1 climbs from bottom (t = 0.88) to top (t = 0.12)
+      const t1 = 0.88 - prog * 0.76;
+      // Car 2 descends from top (t = 0.12) to bottom (t = 0.88)
+      const t2 = 0.12 + prog * 0.76;
+
+      drawPavilionCar(topX, topY, botX, botY, t1, '#10b981', '1');
+      drawPavilionCar(topX, topY, botX, botY, t2, '#f59e0b', '2');
+
+      // 8. Weather Particles (Drizzle / Snow)
+      if (weather.coldRisk) {
+        ctx2d.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        for (let i = 0; i < 28; i++) {
+          const rx = ((i * 73 + frameTick * 3) % w);
+          const ry = ((i * 41 + frameTick * 4) % h);
+          ctx2d.fillRect(rx, ry, 2, 4);
+        }
+      }
+
+      requestAnimationFrame(drawDuluthScene);
+    }
+
+    function drawPavilionCar(x1, y1, x2, y2, t, accentColor, label) {
+      const cx = x1 + (x2 - x1) * t;
+      const cy = y1 + (y2 - y1) * t;
+
+      ctx2d.save();
+      ctx2d.translate(cx, cy - 9);
+
+      // Horizontal level pavilion cabin (like the real Duluth Incline cars!)
+      ctx2d.fillStyle = '#451a03';
+      ctx2d.strokeStyle = accentColor;
+      ctx2d.lineWidth = 2;
+      ctx2d.fillRect(-15, -10, 30, 14);
+      ctx2d.strokeRect(-15, -10, 30, 14);
+
+      // Brass lantern windows
+      ctx2d.fillStyle = '#fef08a';
+      ctx2d.fillRect(-10, -7, 6, 5);
+      ctx2d.fillRect(-2, -7, 6, 5);
+      ctx2d.fillRect(6, -7, 5, 5);
+
+      // Car Number badge
+      ctx2d.fillStyle = '#ffffff';
+      ctx2d.font = 'bold 9px sans-serif';
+      ctx2d.fillText(label, -3, 12);
+
+      ctx2d.restore();
+    }
+
+    // --- BOOTSTRAP ---
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!loadGame()) {
+        gameState = createInitialState();
+        generateStationQueues();
+        saveGame();
+      } else if (gameState.queueDowntown.length === 0 && gameState.queueHighland.length === 0 && gameState.car1.length === 0 && gameState.car2.length === 0) {
+        generateStationQueues();
+      }
+      resizeCanvas();
+      renderAll();
+      requestAnimationFrame(drawDuluthScene);
+    });
   </script>
 </body>
 </html>
